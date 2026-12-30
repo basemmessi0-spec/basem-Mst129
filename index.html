@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BASEM HAMADA | MST129 – Applied Calculus Luxury Study Platform</title>
+
+  <!-- Google Fonts: Playfair Display (Luxury), Inter (UI), Cairo (Arabic) -->
+  <!-- Google Fonts: Playfair Display (Luxury), Inter (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090b',
+            onyx: '#121216',
+            charcoal: '#1a1a22',
+            gold: {
+              300: '#F7E29B',
+              400: '#F3D066',
+              500: '#D4AF37',
+              600: '#B59024',
+              700: '#8A6B16',
+            },
+          },
+          fontFamily: {
+            luxury: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      background-color: #09090b;
+      color: #e4e4e7;
+      font-family: 'Inter', sans-serif;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(243, 208, 102, 0.05), transparent 40%);
+      min-height: 100vh;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #F7E29B 0%, #D4AF37 50%, #B59024 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-border {
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.12);
+    }
+
+    .glass-card {
+      background: rgba(18, 18, 22, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .formula-card {
+      background: linear-gradient(145deg, rgba(26, 26, 34, 0.9), rgba(14, 14, 18, 0.95));
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      box-shadow: inset 0 1px 0 rgba(243, 208, 102, 0.12);
+    }
+
+    .katex {
+      font-size: 1.05em;
+      color: #f4f4f5;
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.35rem 0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.6);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500/30 selection:text-gold-300">
+
+  <!-- TOP LUXURY BRANDING HEADER -->
+  <header class="sticky top-0 z-40 glass-card border-b border-gold-500/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400 via-gold-500 to-gold-700 p-[1.5px] shadow-lg shadow-gold-500/20 shrink-0">
+            <div class="w-full h-full rounded-2xl bg-obsidian flex items-center justify-center">
+              <span class="font-luxury font-bold text-lg gold-text tracking-wider">BH</span>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h1 class="font-luxury text-2xl sm:text-3xl font-extrabold tracking-widest gold-text">BASEM HAMADA</h1>
+              <span class="px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest rounded-full bg-gold-500/15 text-gold-300 border border-gold-500/30">AOU Honors Edition</span>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">
+              MST129 – Applied Calculus <span class="text-gold-500/60 mx-1">|</span> Complete Study &amp; Exam Mastery Platform <span class="text-gold-500/60 mx-1">|</span> AOU
+            </p>
+          </div>
+        </div>
+
+        <!-- Global Progress Quick Pill -->
+        <div class="flex items-center gap-3 self-start md:self-auto">
+          <div class="px-4 py-2 rounded-xl bg-charcoal/80 border border-gold-500/25 flex items-center gap-4">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-zinc-400">Answered</div>
+              <div class="text-sm font-bold text-zinc-100"><span id="header-answered">0</span> <span class="text-zinc-500">/ 240</span></div>
+            </div>
+            <div class="h-7 w-[1px] bg-gold-500/20"></div>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-zinc-400">Accuracy</div>
+              <div class="text-sm font-bold text-gold-400" id="header-accuracy">0%</div>
+            </div>
+          </div>
+          <button onclick="toggleDashboard()" class="px-3.5 py-2.5 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 text-gold-300 border border-gold-500/35 text-xs font-semibold transition-all cursor-pointer">
+            Progress
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- GLOBAL PROGRESS DASHBOARD DRAWER -->
+  <section id="dashboard-panel" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div class="glass-card rounded-2xl p-6 gold-glow">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="font-luxury text-xl font-bold gold-text">Global Mastery Dashboard</h2>
+          <p class="text-xs text-zinc-400">Your progress across all 8 tutorials (240 questions) is automatically saved.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openResetModal('all')" class="px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-medium transition">
+            Reset All Progress
+          </button>
+          <button onclick="toggleDashboard()" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium transition">
+            Close
+          </button>
+        </div>
+      </div>
+      <div id="dashboard-chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- SIDEBAR: 8 CHAPTERS SELECTOR -->
+      <aside class="lg:col-span-3 space-y-3">
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <h2 class="text-xs font-bold uppercase tracking-widest text-gold-400">Course Tutorials (8)</h2>
+            <span class="text-[11px] text-zinc-500">30 Qs each</span>
+          </div>
+          <nav id="chapter-sidebar" class="space-y-1.5"></nav>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT AREA -->
+      <section class="lg:col-span-9 space-y-5">
+
+        <!-- Chapter Hero & Mode Switcher -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6 gold-glow">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span id="chapter-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-gold-500/15 text-gold-300 text-[11px] font-semibold tracking-wider uppercase border border-gold-500/30 mb-2"></span>
+              <h2 id="chapter-title" class="font-luxury text-2xl sm:text-3xl font-bold text-white"></h2>
+              <p id="chapter-subtitle" class="text-xs sm:text-sm text-zinc-400 mt-1"></p>
+            </div>
+            <!-- Switch between Review & Quiz -->
+            <div class="flex p-1 rounded-xl bg-obsidian border border-gold-500/25 shrink-0 self-start sm:self-center">
+              <button id="tab-review" onclick="switchMode('review')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+                Chapter Review
+              </button>
+              <button id="tab-quiz" onclick="switchMode('quiz')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+                30-Q Quiz
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE 1: COMPREHENSIVE CHAPTER REVIEW -->
+        <div id="review-container" class="space-y-5"></div>
+
+        <!-- MODE 2: INTERACTIVE 30-QUESTION QUIZ -->
+        <div id="quiz-container" class="hidden space-y-5">
+          <!-- Quiz Controls Bar -->
+          <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-mode-single" onclick="setQuizView('single')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Single-Question Mode</button>
+              <button id="btn-mode-list" onclick="setQuizView('list')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">All-Questions List</button>
+              <span class="h-4 w-[1px] bg-zinc-700 mx-1 hidden sm:inline-block"></span>
+              <button id="filter-all" onclick="setQuizFilter('all')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition">All (30)</button>
+              <button id="filter-wrong" onclick="setQuizFilter('wrong')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition">Wrong</button>
+              <button id="filter-unanswered" onclick="setQuizFilter('unanswered')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition">Unanswered</button>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="chapter-score-badge" class="text-xs font-semibold text-gold-300 bg-gold-500/10 border border-gold-500/30 px-3 py-1.5 rounded-lg">Score: 0 / 30</span>
+              <button onclick="openResetModal('chapter')" class="px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-medium transition">
+                Reset Chapter
+              </button>
+            </div>
+          </div>
+
+          <!-- 1-30 Question Navigator Grid -->
+          <div class="glass-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Question Navigator (1 – 30)</span>
+              <div class="flex items-center gap-3 text-[11px] text-zinc-400">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Correct</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Wrong</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-zinc-700 inline-block"></span> Unanswered</span>
+              </div>
+            </div>
+            <div id="question-nav-grid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-15 gap-1.5"></div>
+          </div>
+
+          <!-- Questions Render Area -->
+          <div id="questions-render-area" class="space-y-4"></div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- CUSTOM RESET CONFIRMATION MODAL (No alert/confirm) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 gold-glow">
+      <h3 class="font-luxury text-xl font-bold text-white mb-2">Confirm Reset</h3>
+      <p id="reset-modal-msg" class="text-sm text-zinc-300 mb-6"></p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition">Cancel</button>
+        <button onclick="confirmResetAction()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-8 border-t border-gold-500/15 text-center">
+    <p class="text-xs text-zinc-500">
+      Crafted exclusively for <span class="text-gold-400 font-semibold tracking-wider">BASEM HAMADA</span> — Arab Open University (MST129 Applied Calculus).
+    </p>
+  </footer>
+
+<script>
+// ============================================================================
+// COURSE DATA: 8 TUTORIALS (COMPREHENSIVE REVIEWS + 30 QUESTIONS EACH = 240 Qs)
+// ============================================================================
+const COURSE_DATA = [
+  // ==========================================================================
+  // TUTORIAL 1: FUNCTIONS
+  // ==========================================================================
+  {
+    id: 't1',
+    short: 'Tutorial 1',
+    title: 'Functions',
+    subtitle: 'Real Numbers, Intervals, Domain, Function Types, Composition, Zeros, Exponents & Geometric Modeling',
+    review: [
+      {
+        heading: '1. Real Numbers & Intervals',
+        tip: 'Exam Tip: Square brackets [ ] include the endpoint (≤ or ≥), while parentheses ( ) exclude it (< or >). Always use parentheses with ∞ and −∞.',
+        formulas: [
+          '\\text{Closed Interval: } [a, b] = \\{x : a \\le x \\le b\\}',
+          '\\text{Open Interval: } (a, b) = \\{x : a < x < b\\}',
+          '\\text{Infinite Interval: } (a, \\infty) = \\{x : x > a\\}'
+        ],
+        points: [
+          'Rational numbers: finite or repeating decimals ($m/n$, $n \\neq 0$). Irrational numbers: non-repeating infinite decimals (e.g., $\\sqrt{3}, \\pi$).',
+          'Always use parentheses $($ or $)$ with $\\infty$ and $-\\infty$.'
+        ]
+      },
+      {
+        heading: '2. Functions, Domain & Vertical Line Test',
+        tip: 'Exam Tip: Watch out for square roots in the denominator! For √g(x) in the numerator use g(x) ≥ 0, but in the denominator use strictly g(x) > 0.',
+        formulas: [
+          '\\text{Polynomial: Domain} = \\mathbb{R} = (-\\infty, \\infty)',
+          '\\text{Square Root } \\sqrt{g(x)}: \\text{ set } g(x) \\ge 0',
+          '\\text{Rational } \\frac{P(x)}{Q(x)}: \\text{ set } Q(x) \\neq 0',
+          '\\text{Root in Denominator } \\frac{1}{\\sqrt{g(x)}}: \\text{ set } g(x) > 0'
+        ],
+        points: [
+          'Vertical Line Test: A curve is a function iff every vertical line intersects it at most once. Vertical line $x = a$ is NOT a function.',
+          'Important types: Linear ($y=mx+b$), Constant ($y=b$), Quadratic ($ax^2+bx+c$), Polynomial, Rational, Power ($x^r$), Absolute Value ($|x|$).'
+        ]
+      },
+      {
+        heading: '3. Algebra & Composition of Functions',
+        tip: 'Exam Tip: To compute (f ∘ g)(x) = f(g(x)), replace every x in the outer function f with the entire expression g(x), then simplify.',
+        formulas: [
+          '(f \\circ g)(x) = f(g(x)), \\qquad (g \\circ f)(x) = g(f(x))',
+          '(f \\pm g)(x) = f(x) \\pm g(x), \\qquad \\left(\\frac{f}{g}\\right)(x) = \\frac{f(x)}{g(x)}'
+        ],
+        points: [
+          'Composition is generally NOT commutative: $f(g(x)) \\neq g(f(x))$.',
+          'For hat-size conversion: British $\\xrightarrow{g}$ French $\\xrightarrow{f}$ U.S. gives $h(x) = f(g(x))$.'
+        ]
+      },
+      {
+        heading: '4. Zeros, Factoring, Quadratic Formula & Intersections',
+        tip: 'Exam Tip: To find intersection points of two curves, set f(x) = g(x), solve for x, and plug each x-value back into the simpler equation to get y.',
+        formulas: [
+          'ax^2 + bx + c = 0 \\implies x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}',
+          'a^2 - b^2 = (a - b)(a + b)'
+        ],
+        points: [
+          'If discriminant $b^2 - 4ac < 0$, there are NO real solutions.',
+          'Intersection points of $y = f(x)$ and $y = g(x)$: solve $f(x) = g(x)$, then plug $x$ back into either equation for $y$.'
+        ]
+      },
+      {
+        heading: '5. Laws of Exponents & Geometric Modeling',
+        tip: 'Exam Tip: Mastering fractional and negative exponents here is essential — you will use them constantly before applying Power Rule in Calculus.',
+        formulas: [
+          'b^r \\cdot b^s = b^{r+s}, \\quad \\frac{b^r}{b^s} = b^{r-s}, \\quad (b^r)^s = b^{rs}',
+          'b^{-r} = \\frac{1}{b^r}, \\quad b^{m/n} = \\sqrt[n]{b^m} = (\\sqrt[n]{b})^m',
+          '\\text{Open-top box } (x,y,z): V = xyz, \\quad S = xy + 2xz + 2yz'
+        ],
+        points: [
+          'Rectangular corral with 2 internal partitions of length $x$: Area $A = xy$, Total Fencing $F = 4x + 2y$.'
+        ]
+      }
+    ],
+    questions: [
+      { q: 'Which of the following numbers is an irrational number?', opts: ['$-\\frac{2}{7}$', '$0.285714\\ldots$ (repeating)', '$\\sqrt{3}$', '$-0.5$'], a: 2, exp: '$\\sqrt{3} = 1.73205\\ldots$ has an infinite non-repeating decimal representation, so it is irrational.' },
+      { q: 'Which interval notation represents $-1 \\le x \\le 4$?', opts: ['$(-1, 4)$', '$[-1, 4]$', '$[-1, 4)$', '$(-1, 4]$'], a: 1, exp: 'Both endpoints $-1$ and $4$ are included ($\\le$), so we use square brackets $[-1, 4]$.' },
+      { q: 'Which inequality corresponds to the infinite interval $(4, \\infty)$?', opts: ['$x \\ge 4$', '$x < 4$', '$x > 4$', '$x \\le 4$'], a: 2, exp: 'A parenthesis at $4$ means $4$ is not included, so $(4, \\infty)$ means $x > 4$.' },
+      { q: 'If $f(x) = x^2 + 4x + 3$, what is $f(-2)$?', opts: ['$-1$', '$1$', '$15$', '$-5$'], a: 0, exp: '$f(-2) = (-2)^2 + 4(-2) + 3 = 4 - 8 + 3 = -1$.' },
+      { q: 'If $f(x) = x^2 + 4x + 3$, simplify $f(a - 2)$.', opts: ['$a^2 - 1$', '$a^2 + 1$', '$a^2 - 4a - 1$', '$a^2 + 4a - 1$'], a: 0, exp: '$(a-2)^2 + 4(a-2) + 3 = (a^2 - 4a + 4) + 4a - 8 + 3 = a^2 - 1$.' },
+      { q: 'Let $R(x) = \\frac{100x}{b + x}$. If $b = 20$, find $R(60)$.', opts: ['$60$', '$75$', '$80$', '$50$'], a: 1, exp: '$R(60) = \\frac{100(60)}{20 + 60} = \\frac{6000}{80} = 75$.' },
+      { q: 'Let $R(x) = \\frac{100x}{b + x}$. If $R(50) = 60$, what is the value of $b$?', opts: ['$33.3$', '$25$', '$40$', '$50$'], a: 0, exp: '$60 = \\frac{5000}{b + 50} \\implies 60b + 3000 = 5000 \\implies 60b = 2000 \\implies b = \\frac{100}{3} \\approx 33.3$.' },
+      { q: 'What is the domain of the polynomial $f(x) = x^4 - 3x^2 + 6$?', opts: ['$[0, \\infty)$', '$(-\\infty, \\infty)$', '$\\mathbb{R} \\setminus \\{0\\}$', '$[-3, 6]$'], a: 1, exp: 'Every polynomial function is defined for all real numbers: $(-\\infty, \\infty)$.' },
+      { q: 'Find the domain of $f(x) = \\sqrt{x + 2}$.', opts: ['$(-2, \\infty)$', '$[-2, \\infty)$', '$[2, \\infty)$', '$(-\\infty, -2]$'], a: 1, exp: 'We require $x + 2 \\ge 0 \\implies x \\ge -2$, which is $[-2, \\infty)$.' },
+      { q: 'Find the domain of $f(x) = \\frac{2x}{x^2 - 4}$.', opts: ['$\\mathbb{R} \\setminus \\{2\\}$', '$\\mathbb{R} \\setminus \\{-2, 2\\}$', '$\\mathbb{R} \\setminus \\{0\\}$', '$(-2, 2)$'], a: 1, exp: 'Set denominator $\\neq 0$: $x^2 - 4 \\neq 0 \\implies x \\neq \\pm 2$.' },
+      { q: 'Find the domain of $f(x) = \\frac{x^2}{\\sqrt{3 - x}}$.', opts: ['$(-\\infty, 3]$', '$(-\\infty, 3)$', '$(3, \\infty)$', '$[3, \\infty)$'], a: 1, exp: 'Since $\\sqrt{3-x}$ is in the denominator, we need strictly $3 - x > 0 \\implies x < 3$, i.e., $(-\\infty, 3)$.' },
+      { q: 'According to the Vertical Line Test, a graph represents a function if every vertical line intersects it:', opts: ['At least once', 'Exactly twice', 'At most once', 'Never'], a: 2, exp: 'Each $x$-value can correspond to at most one $y$-value, so any vertical line cuts the curve at most once.' },
+      { q: 'Which of the following equations is NOT a function of $x$?', opts: ['$y = 5$', '$y = 3x - 2$', '$x = 4$', '$y = |x|$'], a: 2, exp: '$x = 4$ is a vertical line; it fails the Vertical Line Test.' },
+      { q: 'What type of function is $g(x) = \\frac{3x - x^4}{5x^2 + x - 1}$?', opts: ['Polynomial function', 'Rational function', 'Power function', 'Linear function'], a: 1, exp: 'A quotient of two polynomials is a rational function.' },
+      { q: 'Evaluate $f(-\\frac{1}{2})$ for the absolute value function $f(x) = |x|$.', opts: ['$-\\frac{1}{2}$', '$\\frac{1}{2}$', '$0$', '$-2$'], a: 1, exp: 'For negative $x$, $|x| = -x$, so $|-\\frac{1}{2}| = \\frac{1}{2}$.' },
+      { q: 'Given $f(x) = \\frac{2}{x - 3}$ and $g(x) = \\frac{1}{x + 2}$, find $f(x) + g(x)$.', opts: ['$\\frac{3x + 1}{x^2 - x - 6}$', '$\\frac{3}{2x - 1}$', '$\\frac{x + 7}{x^2 - x - 6}$', '$\\frac{3x - 1}{x^2 - x - 6}$'], a: 0, exp: '$\\frac{2(x+2) + 1(x-3)}{(x-3)(x+2)} = \\frac{2x + 4 + x - 3}{x^2 - x - 6} = \\frac{3x + 1}{x^2 - x - 6}$.' },
+      { q: 'Given $f(x) = \\frac{2}{x - 3}$ and $g(x) = \\frac{1}{x + 2}$, find $f(x) - g(x)$.', opts: ['$\\frac{x + 1}{x^2 - x - 6}$', '$\\frac{x + 7}{x^2 - x - 6}$', '$\\frac{3x + 1}{x^2 - x - 6}$', '$\\frac{x - 7}{x^2 - x - 6}$'], a: 1, exp: '$\\frac{2(x+2) - (x-3)}{(x-3)(x+2)} = \\frac{2x + 4 - x + 3}{x^2 - x - 6} = \\frac{x + 7}{x^2 - x - 6}$.' },
+      { q: 'Given $f(x) = \\frac{2}{x - 3}$ and $g(x) = \\frac{1}{x + 2}$, find $\\frac{f(x)}{g(x)}$.', opts: ['$\\frac{2}{x^2 - x - 6}$', '$\\frac{2x + 4}{x - 3}$', '$\\frac{x - 3}{2x + 4}$', '$\\frac{2x - 6}{x + 2}$'], a: 1, exp: '$\\frac{2}{x-3} \\cdot \\frac{x+2}{1} = \\frac{2x + 4}{x - 3}$.' },
+      { q: 'If $g(x) = 8x + 1$ and $f(x) = \\frac{1}{8}x$, find the composite function $h(x) = f(g(x))$.', opts: ['$x + 1$', '$x + \\frac{1}{8}$', '$8x + \\frac{1}{8}$', '$\\frac{1}{8}x + 1$'], a: 1, exp: '$f(g(x)) = \\frac{1}{8}(8x + 1) = x + \\frac{1}{8}$.' },
+      { q: 'Given $f(x) = \\frac{2}{x - 3}$ and $g(x) = \\frac{1}{x + 2}$, find $(f \\circ g)(x)$.', opts: ['$\\frac{2x + 4}{-3x - 5}$', '$\\frac{x - 3}{2x - 4}$', '$\\frac{2x + 4}{3x + 5}$', '$\\frac{2}{x - 1}$'], a: 0, exp: '$f(g(x)) = \\frac{2}{\\frac{1}{x+2} - 3} = \\frac{2(x+2)}{1 - 3(x+2)} = \\frac{2x + 4}{-3x - 5}$.' },
+      { q: 'Given $f(x) = \\frac{2}{x - 3}$ and $g(x) = \\frac{1}{x + 2}$, find $(g \\circ f)(x)$.', opts: ['$\\frac{2x + 4}{-3x - 5}$', '$\\frac{x - 3}{2x - 4}$', '$\\frac{x - 3}{2x + 4}$', '$\\frac{1}{2x - 1}$'], a: 1, exp: '$g(f(x)) = \\frac{1}{\\frac{2}{x-3} + 2} = \\frac{x - 3}{2 + 2(x - 3)} = \\frac{x - 3}{2x - 4}$.' },
+      { q: 'Find the zeros of $f(x) = x^2 - 5x + 6$.', opts: ['$x = -2, -3$', '$x = 2, 3$', '$x = 1, 6$', '$x = -1, 6$'], a: 1, exp: 'Factoring: $(x - 2)(x - 3) = 0 \\implies x = 2$ and $x = 3$.' },
+      { q: 'Use the quadratic formula to find the zeros of $f(x) = x^2 + 3x - 2$.', opts: ['$\\frac{-3 \\pm \\sqrt{17}}{2}$', '$\\frac{3 \\pm \\sqrt{17}}{2}$', '$\\frac{-3 \\pm \\sqrt{1}}{2}$', 'No real zeros'], a: 0, exp: '$x = \\frac{-3 \\pm \\sqrt{3^2 - 4(1)(-2)}}{2(1)} = \\frac{-3 \\pm \\sqrt{9 + 8}}{2} = \\frac{-3 \\pm \\sqrt{17}}{2}$.' },
+      { q: 'Find the points of intersection of $y = x^2 - 10x + 9$ and $y = x - 9$.', opts: ['$(2, -7)$ and $(9, 0)$', '$(2, 7)$ and $(9, 0)$', '$(-2, -11)$ and $(9, 0)$', '$(1, -8)$ and $(9, 0)$'], a: 0, exp: '$x^2 - 10x + 9 = x - 9 \\implies x^2 - 11x + 18 = 0 \\implies (x-2)(x-9)=0$. Plugging into $y = x - 9$ gives $(2, -7)$ and $(9, 0)$.' },
+      { q: 'Solve the cubic equation $6x - 2x^3 = 0$.', opts: ['$x = 0, \\pm 3$', '$x = 0, \\pm \\sqrt{3}$', '$x = \\pm \\sqrt{3}$', '$x = 0, 3$'], a: 1, exp: '$2x(3 - x^2) = 0 \\implies x = 0$ or $x^2 = 3 \\implies x = \\pm \\sqrt{3}$.' },
+      { q: 'Solve for $x$: $1 = \\frac{5}{x} + \\frac{6}{x^2}$.', opts: ['$x = 1, -6$', '$x = -1, 6$', '$x = 2, 3$', '$x = -2, -3$'], a: 1, exp: 'Multiply by $x^2$: $x^2 = 5x + 6 \\implies x^2 - 5x - 6 = 0 \\implies (x + 1)(x - 6) = 0 \\implies x = -1, 6$.' },
+      { q: 'Evaluate $(125 \\cdot 27)^{1/3}$.', opts: ['$15$', '$25$', '$45$', '$8$'], a: 0, exp: '$125^{1/3} \\cdot 27^{1/3} = 5 \\cdot 3 = 15$.' },
+      { q: 'Simplify $\\frac{(-27x^5)^{2/3}}{\\sqrt[3]{x}}$ using laws of exponents.', opts: ['$9x^3$', '$-9x^3$', '$9x^{11/3}$', '$3x^3$'], a: 0, exp: '$(-27)^{2/3} = (-3)^2 = 9$, and $\\frac{x^{10/3}}{x^{1/3}} = x^{9/3} = x^3$, giving $9x^3$.' },
+      { q: 'A rectangular corral of dimensions $x$ by $y$ has two internal partitions parallel to side $x$. What is the total fencing $F$ required?', opts: ['$2x + 2y$', '$4x + 2y$', '$3x + 2y$', '$2x + 4y$'], a: 1, exp: 'There are 4 sides of length $x$ (2 outer + 2 partitions) and 2 sides of length $y$, so $F = 4x + 2y$.' },
+      { q: 'An open-top box has length $x$, width $y$, and height $z$. What is its surface area $S$?', opts: ['$2xy + 2xz + 2yz$', '$xy + 2xz + 2yz$', '$xyz$', '$xy + xz + yz$'], a: 1, exp: 'An open-top box has 5 faces: Bottom ($xy$), Left & Right ($2yz$), Front & Back ($2xz$), so $S = xy + 2xz + 2yz$.' }
+    ]
+  },
+
+  // ==========================================================================
+  // TUTORIAL 2.1: DERIVATIVES
+  // ==========================================================================
+  {
+    id: 't21',
+    short: 'Tutorial 2.1',
+    title: 'Derivatives',
+    subtitle: 'Slope of Lines & Curves, Power Rule, Difference Quotient, Rules of Differentiation & Rates of Change',
+    review: [
+      {
+        heading: '1. Straight Lines & Slope Properties',
+        tip: 'Exam Tip: Parallel lines have identical slopes (m₁ = m₂). Perpendicular lines have negative reciprocal slopes (m₁ · m₂ = −1).',
+        formulas: [
+          '\\text{Slope-Intercept: } y = mx + b, \\qquad \\text{Slope: } m = \\frac{y_2 - y_1}{x_2 - x_1}',
+          '\\text{Point-Slope: } y - y_1 = m(x - x_1)',
+          '\\text{Parallel: } m_1 = m_2, \\qquad \\text{Perpendicular: } m_1 \\cdot m_2 = -1'
+        ],
+        points: [
+          'Positive slope rises left-to-right; negative slope falls; zero slope is horizontal.',
+          'Interpretation: $m$ is the change in $y$ per 1-unit increase in $x$; $b$ is the base value when $x = 0$.'
+        ]
+      },
+      {
+        heading: '2. Derivative, Tangent Line & Power Rule',
+        tip: 'Exam Tip: To find a tangent line at x = a, you need two numbers: the point y = f(a) and the slope m = f′(a). A horizontal tangent means f′(x) = 0.',
+        formulas: [
+          '\\text{Power Rule: } \\frac{d}{dx}(x^r) = r x^{r-1}, \\qquad \\frac{d}{dx}(c) = 0',
+          '\\text{Tangent Line at } x=a: \\quad y - f(a) = f\'(a)(x - a)'
+        ],
+        points: [
+          'Leibniz notation: $\\frac{dy}{dx}$ or $\\frac{d}{dx} f(x)$.',
+          'Rewrite roots and fractions as powers first: $\\frac{1}{\\sqrt[7]{x}} = x^{-1/7}$.',
+          'Horizontal tangent occurs where $f\'(x) = 0$.'
+        ]
+      },
+      {
+        heading: '3. Difference Quotient & Limit Definition',
+        tip: 'Exam Tip: Always simplify the numerator until h cancels out from the denominator before substituting h = 0.',
+        formulas: [
+          'f\'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h}'
+        ],
+        points: [
+          'For radicals like $\\sqrt{x}$, multiply numerator and denominator by the conjugate $\\sqrt{x+h} + \\sqrt{x}$.',
+          'For fractions like $\\frac{1}{2x+5}$, combine using a common denominator before canceling $h$.'
+        ]
+      },
+      {
+        heading: '4. Differentiation Rules, Second Derivatives & Motion',
+        tip: 'Exam Tip: Velocity is the first derivative of position, v(t) = s′(t), and acceleration is the second derivative, a(t) = v′(t) = s″(t).',
+        formulas: [
+          '\\text{General Power Rule: } \\frac{d}{dx}[g(x)]^r = r[g(x)]^{r-1} \\cdot g\'(x)',
+          '\\text{Velocity: } v(t) = s\'(t), \\qquad \\text{Acceleration: } a(t) = v\'(t) = s\'\'(t)'
+        ],
+        points: [
+          'Instantaneous rate of change of $f(x)$ at $x = a$ is $f\'(a)$.',
+          'When an object hits the ground, its height $s(t) = 0$.'
+        ]
+      }
+    ],
+    questions: [
+      { q: 'For the line $y = 3x - 4$, what are the slope $m$ and $y$-intercept $b$?', opts: ['$m = -4, b = 3$', '$m = 3, b = -4$', '$m = 3, b = 4$', '$m = -3, b = -4$'], a: 1, exp: 'In $y = mx + b$, $m = 3$ and $b = -4$.' },
+      { q: 'Find the slope and $y$-intercept of $y = \\frac{x + 1}{3}$.', opts: ['$m = 1, b = 1$', '$m = \\frac{1}{3}, b = 1$', '$m = \\frac{1}{3}, b = \\frac{1}{3}$', '$m = 3, b = 3$'], a: 2, exp: 'Rewrite as $y = \\frac{1}{3}x + \\frac{1}{3}$, so $m = \\frac{1}{3}$ and $b = \\frac{1}{3}$.' },
+      { q: 'A salesperson\'s weekly pay is $y = 5x + 60$ dollars for $x$ sales. What does the slope $5$ represent?', opts: ['Base pay of $5', 'Pay increases by $5 for each additional sale', 'Pay decreases by $5 per sale', '5 sales per week'], a: 1, exp: 'The slope $5$ means pay increases by $5 for every 1 unit sold; $60 is the base pay.' },
+      { q: 'Find the equation of the line passing through $(-1, 0)$ and $(1, 2)$.', opts: ['$y = x - 1$', '$y = x + 1$', '$y = 2x + 2$', '$y = -x + 1$'], a: 1, exp: 'Slope $m = \\frac{2 - 0}{1 - (-1)} = 1$. Using $(1, 2)$: $y - 2 = 1(x - 1) \\implies y = x + 1$.' },
+      { q: 'Two non-vertical lines are parallel if and only if:', opts: ['Their slopes multiply to $-1$', 'They have the same $y$-intercept', 'They have the same slope', 'Their slopes sum to $0$'], a: 2, exp: 'Slope Property 4: Distinct parallel lines have equal slopes.' },
+      { q: 'Find the equation of the line passing through $(2, 0)$ and perpendicular to $y = 2x$.', opts: ['$y = 2x - 4$', '$y = -0.5x + 1$', '$y = 0.5x - 1$', '$y = -2x + 4$'], a: 1, exp: 'Perpendicular slope: $2m = -1 \\implies m = -0.5$. Equation: $y - 0 = -0.5(x - 2) \\implies y = -0.5x + 1$.' },
+      { q: 'The slope of a curve $y = f(x)$ at a point $P$ is defined as:', opts: ['The $y$-coordinate of $P$', 'The slope of the tangent line at $P$', 'The $x$-intercept of the curve', 'The area under the curve'], a: 1, exp: 'By definition, the slope of a curve at $P$ is the slope of its tangent line at $P$.' },
+      { q: 'What is the derivative of the constant function $f(x) = 3 \\times 10^6$?', opts: ['$3 \\times 10^6$', '$1$', '$0$', '$18 \\times 10^5$'], a: 2, exp: 'The derivative of any constant is $0$.' },
+      { q: 'Using the Power Rule, find $\\frac{d}{dx}(x^6)$.', opts: ['$6x^5$', '$x^5$', '$6x^6$', '$5x^6$'], a: 0, exp: '$\\frac{d}{dx}(x^6) = 6x^{6-1} = 6x^5$.' },
+      { q: 'Find the derivative of $f(x) = x^{-2}$.', opts: ['$-2x^{-1}$', '$-2x^{-3}$', '$2x^{-3}$', '$-\\frac{1}{2}x^{-3}$'], a: 1, exp: '$f\'(x) = -2x^{-2-1} = -2x^{-3}$.' },
+      { q: 'Find $\\frac{d}{dx}\\left(\\frac{1}{x}\\right)$.', opts: ['$\\frac{1}{x^2}$', '$-\\frac{1}{x^2}$', '$\\ln x$', '$-x$'], a: 1, exp: 'Rewrite as $x^{-1}$; derivative is $-1x^{-2} = -\\frac{1}{x^2}$.' },
+      { q: 'Find $\\frac{d}{dx}(x^{5/3})$.', opts: ['$\\frac{5}{3}x^{2/3}$', '$\\frac{5}{3}x^{8/3}$', '$\\frac{3}{5}x^{2/3}$', '$\\frac{5}{3}x^{-2/3}$'], a: 0, exp: 'Power Rule: $\\frac{5}{3}x^{5/3 - 1} = \\frac{5}{3}x^{2/3}$.' },
+      { q: 'Find the derivative of $f(x) = \\frac{1}{\\sqrt[7]{x}}$.', opts: ['$-\\frac{1}{7}x^{-8/7}$', '$\\frac{1}{7}x^{-6/7}$', '$-\\frac{1}{7}x^{-6/7}$', '$-7x^{-8}$'], a: 0, exp: 'Rewrite as $x^{-1/7}$. Then $f\'(x) = -\\frac{1}{7}x^{-1/7 - 1} = -\\frac{1}{7}x^{-8/7}$.' },
+      { q: 'Find the slope of the curve $y = x^5$ at $x = -2$.', opts: ['$-80$', '$80$', '$40$', '$-32$'], a: 1, exp: '$y\' = 5x^4$. At $x = -2$: $5(-2)^4 = 5(16) = 80$.' },
+      { q: 'Find the equation of the tangent line to $y = x^2$ at $(-0.4, 0.16)$.', opts: ['$y = -0.8x - 0.16$', '$y = 0.8x + 0.16$', '$y = -0.8x + 0.16$', '$y = -0.4x - 0.16$'], a: 0, exp: 'Slope $y\' = 2(-0.4) = -0.8$. Line: $y - 0.16 = -0.8(x + 0.4) \\implies y = -0.8x - 0.16$.' },
+      { q: 'Find the equation of the tangent line to $f(x) = 3x$ at $x = 4$.', opts: ['$y = 3x + 4$', '$y = 3x$', '$y = 12x$', '$y = 3x - 12$'], a: 1, exp: '$f(4) = 12, f\'(4) = 3$. Line: $y - 12 = 3(x - 4) \\implies y = 3x$.' },
+      { q: 'What is the simplified difference quotient $\\frac{f(x+h) - f(x)}{h}$ for $f(x) = -x^2 + 2$?', opts: ['$-2x - h$', '$2x + h$', '$-2x + h$', '$-x - h$'], a: 0, exp: '$\\frac{[-(x+h)^2+2] - [-x^2+2]}{h} = \\frac{-2xh - h^2}{h} = -2x - h$.' },
+      { q: 'Using the limit definition, what is $f\'(x)$ for $f(x) = \\frac{1}{2x + 5}$?', opts: ['$\\frac{2}{(2x+5)^2}$', '$-\\frac{2}{(2x+5)^2}$', '$-\\frac{1}{(2x+5)^2}$', '$\\frac{-2}{2x+5}$'], a: 1, exp: '$\\lim_{h\\to 0} \\frac{-2}{(2x+2h+5)(2x+5)} = -\\frac{2}{(2x+5)^2}$.' },
+      { q: 'Using the limit definition, what is $f\'(x)$ for $f(x) = \\sqrt{x}$?', opts: ['$\\frac{1}{\\sqrt{x}}$', '$\\frac{1}{2\\sqrt{x}}$', '$2\\sqrt{x}$', '$-\\frac{1}{2\\sqrt{x}}$'], a: 1, exp: 'Multiplying by the conjugate gives $\\lim_{h\\to 0} \\frac{1}{\\sqrt{x+h} + \\sqrt{x}} = \\frac{1}{2\\sqrt{x}}$.' },
+      { q: 'Find $f\'(x)$ for $f(x) = 3x^3 + 2x - 1$.', opts: ['$9x^2 + 2$', '$9x^2 + 2x$', '$3x^2 + 2$', '$9x^3 + 2$'], a: 0, exp: 'Term-by-term: $9x^2 + 2 - 0 = 9x^2 + 2$.' },
+      { q: 'Differentiate $f(x) = \\frac{45}{1 + x + \\sqrt{x}}$.', opts: ['$-\\frac{45(1 + \\frac{0.5}{\\sqrt{x}})}{(1 + x + \\sqrt{x})^2}$', '$\\frac{45(1 + \\frac{0.5}{\\sqrt{x}})}{(1 + x + \\sqrt{x})^2}$', '$-\\frac{45}{(1 + x + \\sqrt{x})^2}$', '$-\\frac{45(1 + \\sqrt{x})}{(1 + x + \\sqrt{x})^2}$'], a: 0, exp: 'Write as $45(1 + x + x^{1/2})^{-1}$. General Power Rule gives $-45(1 + x + \\sqrt{x})^{-2}(1 + \\frac{1}{2}x^{-1/2})$.' },
+      { q: 'At which $x$-values does $f(x) = \\frac{1}{x^3 - 12x + 1}$ have a horizontal tangent line?', opts: ['$x = \\pm 4$', '$x = \\pm 2$', '$x = 0$', '$x = \\pm 12$'], a: 1, exp: '$f\'(x) = -\\frac{3x^2 - 12}{(x^3 - 12x + 1)^2} = 0 \\implies 3x^2 - 12 = 0 \\implies x = \\pm 2$.' },
+      { q: 'Sales $S(x)$ at the end of January ($x=1$) reached $120,560 and were rising at $1,500/month. How is this written?', opts: ['$S(1) = 1500, S\'(1) = 120560$', '$S(1) = 120560, S\'(1) = 1500$', '$S(1) = 120560, S\'(1) = -1500$', '$S\'(120560) = 1500$'], a: 1, exp: 'Sales amount is $S(1) = 120,560$ and positive rate of change is $S\'(1) = 1500$.' },
+      { q: 'If sales in March ($x=3$) dropped to $80,000 and were falling by $200/day (30 days/month), what is $S\'(3)$?', opts: ['$-200$', '$-6000$', '$6000$', '$-80000$'], a: 1, exp: 'Monthly rate of change $= 30 \\times (-200) = -6000$ dollars/month.' },
+      { q: 'Find $\\frac{dT}{dt}$ if $T = (1 + 2t)^2 + t^3$.', opts: ['$4 + 8t + 3t^2$', '$2 + 4t + 3t^2$', '$4 + 4t + 3t^2$', '$2(1+2t) + 3t^2$'], a: 0, exp: '$\\frac{dT}{dt} = 2(1+2t)(2) + 3t^2 = 4(1+2t) + 3t^2 = 4 + 8t + 3t^2$.' },
+      { q: 'Find the second derivative $f\'\'(P)$ of $f(P) = (3P + 1)^5$.', opts: ['$15(3P + 1)^4$', '$60(3P + 1)^3$', '$180(3P + 1)^3$', '$20(3P + 1)^3$'], a: 2, exp: '$f\'(P) = 15(3P+1)^4 \\implies f\'\'(P) = 15 \\cdot 4(3P+1)^3 \\cdot 3 = 180(3P+1)^3$.' },
+      { q: 'Compute $\\left.\\frac{d^2}{dx^2}(3x^4 + 4x^2)\\right|_{x=2}$.', opts: ['$112$', '$152$', '$144$', '$96$'], a: 1, exp: '$y\' = 12x^3 + 8x$, $y\'\' = 36x^2 + 8$. At $x = 2$: $36(4) + 8 = 152$.' },
+      { q: 'What is the instantaneous rate of change of $f(x) = -\\frac{6}{x}$ at $x = 1$?', opts: ['$-6$', '$6$', '$0$', '$-12$'], a: 1, exp: '$f\'(x) = \\frac{6}{x^2} \\implies f\'(1) = 6$.' },
+      { q: 'A toy rocket has height $s(t) = 160t - 16t^2$ ft. What is its velocity after $2$ seconds?', opts: ['$160\\text{ ft/s}$', '$96\\text{ ft/s}$', '$-32\\text{ ft/s}$', '$256\\text{ ft/s}$'], a: 1, exp: '$v(t) = s\'(t) = 160 - 32t \\implies v(2) = 160 - 64 = 96\\text{ ft/s}$.' },
+      { q: 'For the rocket $s(t) = 160t - 16t^2$, when does it hit the ground and with what velocity?', opts: ['$t = 10\\text{ s}, v = -160\\text{ ft/s}$', '$t = 5\\text{ s}, v = 0\\text{ ft/s}$', '$t = 10\\text{ s}, v = 160\\text{ ft/s}$', '$t = 8\\text{ s}, v = -96\\text{ ft/s}$'], a: 0, exp: '$s(t) = 16t(10 - t) = 0 \\implies t = 10\\text{ s}$. Impact velocity: $v(10) = 160 - 320 = -160\\text{ ft/s}$.' }
+    ]
+  },
+
+  // ==========================================================================
+  // TUTORIAL 2.2: TECHNIQUES OF DIFFERENTIATION
+  // ==========================================================================
+  {
+    id: 't22',
+    short: 'Tutorial 2.2',
+    title: 'Techniques of Differentiation',
+    subtitle: 'Product Rule, Quotient Rule, Chain Rule, General Power Rule & Implicit Differentiation',
+    review: [
+      {
+        heading: '1. Product Rule & Quotient Rule',
+        tip: 'Exam Tip: In the Quotient Rule, order matters! Always start with f′(x)g(x) minus f(x)g′(x), all divided by [g(x)]².',
+        formulas: [
+          '\\frac{d}{dx}[f(x)g(x)] = f\'(x)g(x) + f(x)g\'(x)',
+          '\\frac{d}{dx}\\left[\\frac{f(x)}{g(x)}\\right] = \\frac{f\'(x)g(x) - f(x)g\'(x)}{[g(x)]^2}'
+        ],
+        points: [
+          'Tip: When the denominator is a single term (like $x$), you can divide term-by-term first and use the Power Rule instead of the Quotient Rule.'
+        ]
+      },
+      {
+        heading: '2. The Chain Rule',
+        tip: 'Exam Tip: Think "outside-in": differentiate the outer function leaving the inside untouched, then multiply by the derivative of the inside function.',
+        formulas: [
+          '\\frac{d}{dx}[f(g(x))] = f\'(g(x)) \\cdot g\'(x)',
+          '\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}'
+        ],
+        points: [
+          'Always substitute $u$ back in terms of $x$ at the final step so $\\frac{dy}{dx}$ is expressed purely in $x$.'
+        ]
+      },
+      {
+        heading: '3. Implicit Differentiation',
+        tip: 'Exam Tip: Whenever you differentiate a term containing y with respect to x, multiply by dy/dx (or y′). Remember to use the Product Rule on xy terms!',
+        formulas: [
+          '\\frac{d}{dx}(y^r) = r y^{r-1} \\frac{dy}{dx}',
+          '\\frac{d}{dx}(xy) = x \\frac{dy}{dx} + y'
+        ],
+        points: [
+          '4 Steps: (1) Differentiate each term w.r.t. $x$. (2) Move $\\frac{dy}{dx}$ terms to the left, others to the right. (3) Factor out $\\frac{dy}{dx}$. (4) Divide.',
+          'For numerical slope at $(x_0, y_0)$, you can plug in $x_0$ and $y_0$ right after differentiating to solve for $y\'$ quickly!'
+        ]
+      }
+    ],
+    questions: [
+      { q: 'Which formula correctly states the Product Rule?', opts: ['$(fg)\' = f\'g\'$', '$(fg)\' = f\'g + fg\'$', '$(fg)\' = f\'g - fg\'$', '$(fg)\' = \\frac{f\'g + fg\'}{g^2}$'], a: 1, exp: 'Product Rule: $\\frac{d}{dx}[f(x)g(x)] = f\'(x)g(x) + f(x)g\'(x)$.' },
+      { q: 'Which formula correctly states the Quotient Rule?', opts: ['$\\frac{f\'g + fg\'}{g^2}$', '$\\frac{f\'g - fg\'}{g^2}$', '$\\frac{fg\' - f\'g}{g^2}$', '$\\frac{f\'}{g\'}$'], a: 1, exp: 'Quotient Rule: $\\frac{d}{dx}[f/g] = \\frac{f\'g - fg\'}{g^2}$.' },
+      { q: 'Differentiate $y = (x^2 + 3)(x^2 - 3)^{10}$.', opts: ['$20x(x^2+3)(x^2-3)^9 + 2x(x^2-3)^{10}$', '$10(x^2+3)(x^2-3)^9 + 2x(x^2-3)^{10}$', '$20x(x^2-3)^9$', '$2x \\cdot 10(x^2-3)^9$'], a: 0, exp: 'Product + General Power Rule: $(x^2+3) \\cdot 10(x^2-3)^9(2x) + (x^2-3)^{10}(2x)$.' },
+      { q: 'Differentiate $y = \\frac{x^4 - 4x^2 + 3}{x}$.', opts: ['$3x^2 - 4 - 3x^{-2}$', '$3x^2 - 4 + 3x^{-2}$', '$4x^3 - 8x$', '$3x^2 - 8x - 3x^{-2}$'], a: 0, exp: 'Simplify first: $x^3 - 4x + 3x^{-1}$, then differentiate: $3x^2 - 4 - 3x^{-2}$.' },
+      { q: 'Differentiate $y = (x^3 + 4x + 5)^{11}$.', opts: ['$11(x^3 + 4x + 5)^{10}$', '$11(x^3 + 4x + 5)^{10}(3x^2 + 4)$', '$11(3x^2 + 4)^{10}$', '$(3x^2 + 4)^{11}$'], a: 1, exp: 'Chain Rule: $11(x^3 + 4x + 5)^{10} \\cdot (3x^2 + 4)$.' },
+      { q: 'If $f(x) = \\frac{4}{x} + x^2$ and $g(x) = 1 - x^4$, find $\\frac{d}{dx}[f(g(x))]$.', opts: ['$\\left[-\\frac{4}{(1-x^4)^2} + 2(1-x^4)\\right](-4x^3)$', '$\\left[\\frac{4}{(1-x^4)^2} + 2(1-x^4)\\right](-4x^3)$', '$\\left[-\\frac{4}{x^2} + 2x\\right](-4x^3)$', '$-4x^3(1-x^4)$'], a: 0, exp: '$f\'(x) = -\\frac{4}{x^2} + 2x$ and $g\'(x) = -4x^3$. Thus $f\'(g(x))g\'(x) = [-\\frac{4}{(1-x^4)^2} + 2(1-x^4)](-4x^3)$.' },
+      { q: 'If $y = \\sqrt{u + 1}$ and $u = 2x^2$, find $\\frac{dy}{dx}$ in terms of $x$.', opts: ['$\\frac{2x}{\\sqrt{2x^2 + 1}}$', '$\\frac{4x}{\\sqrt{2x^2 + 1}}$', '$\\frac{1}{2\\sqrt{2x^2 + 1}}$', '$\\frac{x}{\\sqrt{2x^2 + 1}}$'], a: 0, exp: '$\\frac{dy}{du} = \\frac{1}{2\\sqrt{u+1}}$, $\\frac{du}{dx} = 4x$. Product $= \\frac{4x}{2\\sqrt{2x^2+1}} = \\frac{2x}{\\sqrt{2x^2+1}}$.' },
+      { q: 'Using implicit differentiation, what is $\\frac{d}{dx}(4y^3)$?', opts: ['$12y^2$', '$12y^2 \\frac{dy}{dx}$', '$4y^2 \\frac{dy}{dx}$', '$12y^3 \\frac{dy}{dx}$'], a: 1, exp: 'By the Chain Rule for implicit functions, $\\frac{d}{dx}(4y^3) = 12y^2 \\frac{dy}{dx}$.' },
+      { q: 'Find $\\frac{dy}{dx}$ for $4y^3 - x^2 = -5$.', opts: ['$\\frac{x}{6y^2}$', '$\\frac{2x}{y^2}$', '$-\\frac{x}{6y^2}$', '$\\frac{6y^2}{x}$'], a: 0, exp: '$12y^2 y\' - 2x = 0 \\implies y\' = \\frac{2x}{12y^2} = \\frac{x}{6y^2}$.' },
+      { q: 'Find the slope of $4y^3 - x^2 = -5$ at the point $(3, 1)$.', opts: ['$\\frac{1}{2}$', '$2$', '$-\\frac{1}{2}$', '$\\frac{3}{2}$'], a: 0, exp: '$y\' = \\frac{x}{6y^2} = \\frac{3}{6(1)^2} = \\frac{1}{2}$.' },
+      { q: 'Using implicit differentiation, find $\\frac{dy}{dx}$ for $x^2 + 4xy + 4y = 1$.', opts: ['$\\frac{-2x - 4y}{4x + 4}$', '$\\frac{2x + 4y}{4x + 4}$', '$\\frac{-2x}{4x + 4}$', '$\\frac{-2x - 4}{4x + 4}$'], a: 0, exp: '$2x + 4xy\' + 4y + 4y\' = 0 \\implies (4x + 4)y\' = -2x - 4y \\implies y\' = \\frac{-2x - 4y}{4x + 4}$.' },
+      { q: 'Find the slope of the tangent line to $x^2 + 3xy - 5y = 5$ at $(2, 1)$.', opts: ['$-7$', '$7$', '$-1$', '$1$'], a: 0, exp: '$2x + 3xy\' + 3y - 5y\' = 0$. Plug in $(2,1)$: $4 + 6y\' + 3 - 5y\' = 0 \\implies 7 + y\' = 0 \\implies y\' = -7$.' },
+      { q: 'Differentiate $f(x) = (2x + 1)(3x - 4)$.', opts: ['$12x - 5$', '$6x - 5$', '$12x + 5$', '$6$'], a: 0, exp: '$f\'(x) = 2(3x - 4) + (2x + 1)(3) = 6x - 8 + 6x + 3 = 12x - 5$.' },
+      { q: 'Differentiate $f(x) = \\frac{x}{x + 1}$.', opts: ['$\\frac{1}{(x + 1)^2}$', '$\\frac{2x + 1}{(x + 1)^2}$', '$-\\frac{1}{(x + 1)^2}$', '$1$'], a: 0, exp: '$f\'(x) = \\frac{1(x+1) - x(1)}{(x+1)^2} = \\frac{1}{(x+1)^2}$.' },
+      { q: 'Differentiate $f(x) = \\frac{2x - 1}{x + 3}$.', opts: ['$\\frac{7}{(x + 3)^2}$', '$\\frac{5}{(x + 3)^2}$', '$\\frac{-7}{(x + 3)^2}$', '$2$'], a: 0, exp: '$f\'(x) = \\frac{2(x+3) - (2x-1)(1)}{(x+3)^2} = \\frac{2x + 6 - 2x + 1}{(x+3)^2} = \\frac{7}{(x+3)^2}$.' },
+      { q: 'Differentiate $y = (5x^2 - 1)^4$.', opts: ['$4(5x^2 - 1)^3$', '$40x(5x^2 - 1)^3$', '$20x(5x^2 - 1)^3$', '$40(5x^2 - 1)^3$'], a: 1, exp: '$y\' = 4(5x^2 - 1)^3 \\cdot 10x = 40x(5x^2 - 1)^3$.' },
+      { q: 'Differentiate $y = \\sqrt{3x^2 + 1}$.', opts: ['$\\frac{3x}{\\sqrt{3x^2 + 1}}$', '$\\frac{6x}{\\sqrt{3x^2 + 1}}$', '$\\frac{1}{2\\sqrt{3x^2 + 1}}$', '$3x\\sqrt{3x^2 + 1}$'], a: 0, exp: '$y\' = \\frac{1}{2}(3x^2 + 1)^{-1/2}(6x) = \\frac{3x}{\\sqrt{3x^2 + 1}}$.' },
+      { q: 'If $y = u^3$ and $u = x^2 + 1$, find $\\frac{dy}{dx}$ at $x = 1$.', opts: ['$24$', '$12$', '$6$', '$48$'], a: 0, exp: '$\\frac{dy}{dx} = 3u^2 \\cdot 2x = 6x(x^2+1)^2$. At $x = 1$: $6(1)(2)^2 = 24$.' },
+      { q: 'Find $\\frac{dy}{dx}$ for the circle $x^2 + y^2 = 25$.', opts: ['$-\\frac{x}{y}$', '$\\frac{x}{y}$', '$-\\frac{y}{x}$', '$\\frac{25 - x}{y}$'], a: 0, exp: '$2x + 2yy\' = 0 \\implies y\' = -\\frac{x}{y}$.' },
+      { q: 'Find the slope of the circle $x^2 + y^2 = 25$ at $(3, 4)$.', opts: ['$-\\frac{3}{4}$', '$\\frac{3}{4}$', '$-\\frac{4}{3}$', '$\\frac{4}{3}$'], a: 0, exp: '$y\' = -\\frac{x}{y} = -\\frac{3}{4}$.' },
+      { q: 'Differentiate $f(x) = x^2(x + 1)^3$.', opts: ['$2x(x+1)^3 + 3x^2(x+1)^2$', '$6x(x+1)^2$', '$2x(x+1)^3 + x^2(x+1)^2$', '$5x^2(x+1)^2$'], a: 0, exp: 'Product Rule: $(x^2)\'(x+1)^3 + x^2[(x+1)^3]\' = 2x(x+1)^3 + 3x^2(x+1)^2$.' },
+      { q: 'What is $\\frac{d}{dx}(xy^2)$ using implicit differentiation?', opts: ['$y^2 + 2xy\\frac{dy}{dx}$', '$2y\\frac{dy}{dx}$', '$y^2 + 2xy$', '$2xy\\frac{dy}{dx}$'], a: 0, exp: 'Product Rule: $(1)y^2 + x(2y\\frac{dy}{dx}) = y^2 + 2xy\\frac{dy}{dx}$.' },
+      { q: 'Find $\\frac{dy}{dx}$ if $y^2 = 4x$.', opts: ['$\\frac{2}{y}$', '$\\frac{4}{y}$', '$2y$', '$\\frac{y}{2}$'], a: 0, exp: '$2yy\' = 4 \\implies y\' = \\frac{4}{2y} = \\frac{2}{y}$.' },
+      { q: 'Differentiate $f(x) = \\frac{1}{(2x + 3)^3}$.', opts: ['$-\\frac{6}{(2x + 3)^4}$', '$-\\frac{3}{(2x + 3)^4}$', '$\\frac{6}{(2x + 3)^4}$', '$-\\frac{6}{(2x + 3)^2}$'], a: 0, exp: 'Write as $(2x+3)^{-3}$. Derivative $= -3(2x+3)^{-4}(2) = -\\frac{6}{(2x+3)^4}$.' },
+      { q: 'If $f(2) = 3, f\'(2) = 4, g(2) = 5, g\'(2) = -1$, find $(fg)\'(2)$.', opts: ['$17$', '$23$', '$-4$', '$19$'], a: 0, exp: '$(fg)\'(2) = f\'(2)g(2) + f(2)g\'(2) = (4)(5) + (3)(-1) = 20 - 3 = 17$.' },
+      { q: 'If $f(2) = 3, f\'(2) = 4, g(2) = 5, g\'(2) = -1$, find $(f/g)\'(2)$.', opts: ['$\\frac{23}{25}$', '$\\frac{17}{25}$', '$-\\frac{23}{25}$', '$\\frac{17}{5}$'], a: 0, exp: '$(f/g)\'(2) = \\frac{f\'(2)g(2) - f(2)g\'(2)}{[g(2)]^2} = \\frac{20 - (-3)}{25} = \\frac{23}{25}$.' },
+      { q: 'If $g(1) = 3, g\'(1) = 2$, and $f\'(3) = 5$, find $(f \\circ g)\'(1)$.', opts: ['$10$', '$15$', '$6$', '$7$'], a: 0, exp: 'Chain Rule: $f\'(g(1)) \\cdot g\'(1) = f\'(3) \\cdot 2 = 5 \\cdot 2 = 10$.' },
+      { q: 'Find $\\frac{dy}{dx}$ for $x^3 + y^3 = 9$.', opts: ['$-\\frac{x^2}{y^2}$', '$\\frac{x^2}{y^2}$', '$-\\frac{3x^2}{y^2}$', '$\\frac{9 - x^2}{y^2}$'], a: 0, exp: '$3x^2 + 3y^2 y\' = 0 \\implies y\' = -\\frac{x^2}{y^2}$.' },
+      { q: 'Differentiate $y = \\left(\\frac{x}{x + 1}\\right)^2$.', opts: ['$\\frac{2x}{(x + 1)^3}$', '$\\frac{2x}{(x + 1)^2}$', '$\\frac{2}{(x + 1)^3}$', '$\\frac{x}{(x + 1)^3}$'], a: 0, exp: 'Chain + Quotient: $2\\left(\\frac{x}{x+1}\\right) \\cdot \\frac{1}{(x+1)^2} = \\frac{2x}{(x+1)^3}$.' },
+      { q: 'Find the slope of $xy = 6$ at $(2, 3)$.', opts: ['$-\\frac{3}{2}$', '$\\frac{3}{2}$', '$-\\frac{2}{3}$', '$\\frac{2}{3}$'], a: 0, exp: '$y + xy\' = 0 \\implies y\' = -\\frac{y}{x} = -\\frac{3}{2}$.' }
+    ]
+  },
+
+  // ==========================================================================
+  // TUTORIAL 3: APPLICATIONS OF THE DERIVATIVE
+  // ==========================================================================
+  {
+    id: 't3',
+    short: 'Tutorial 3',
+    title: 'Applications of the Derivative',
+    subtitle: 'Increasing/Decreasing, Concavity, Inflection Points, 1st & 2nd Derivative Tests & Optimization',
+    review: [
+      {
+        heading: '1. First & Second Derivative Rules',
+        tip: 'Exam Tip: f′ tells you the direction (increasing vs. decreasing), while f″ tells you the curvature (concave up vs. concave down).',
+        formulas: [
+          'f\'(a) > 0 \\implies \\text{Increasing}, \\qquad f\'(a) < 0 \\implies \\text{Decreasing}',
+          'f\'\'(a) > 0 \\implies \\text{Concave Up } (\\cup), \\qquad f\'\'(a) < 0 \\implies \\text{Concave Down } (\\cap)'
+        ],
+        points: [
+          'Inflection Point: a continuous point where concavity changes ($f\'\'(x) = 0$ and sign of $f\'\'$ changes). The graph crosses its tangent line here.'
+        ]
+      },
+      {
+        heading: '2. First & Second Derivative Tests (Local Extrema)',
+        tip: 'Exam Tip: On a closed interval [a, b], never forget to evaluate f(x) at the endpoints a and b alongside critical points to find the Absolute Max/Min.',
+        formulas: [
+          '\\text{1st Deriv. Test: } (+ \\to -) \\implies \\text{Local Max}, \\quad (- \\to +) \\implies \\text{Local Min}',
+          '\\text{2nd Deriv. Test: } f\'(a)=0 \\text{ & } f\'\'(a)<0 \\implies \\text{Local Max}',
+          '\\text{2nd Deriv. Test: } f\'(a)=0 \\text{ & } f\'\'(a)>0 \\implies \\text{Local Min}'
+        ],
+        points: [
+          'If $f\'\'(a) = 0$, the Second Derivative Test is inconclusive — check sign of $f\'$ or $f\'\'$ (might be an inflection point!).',
+          'On a closed interval $[a, b]$, check critical points AND endpoints $a, b$ to find Absolute Max and Absolute Min.'
+        ]
+      },
+      {
+        heading: '3. Optimization Problems Strategy',
+        tip: 'Exam Tip: Always identify the Objective Equation (what you maximize/minimize) and the Constraint Equation (the fixed condition), substitute to 1 variable, then set derivative = 0.',
+        formulas: [
+          '\\text{Step 1: Objective Eq. (Maximize/Minimize)} \\quad \\& \\quad \\text{Constraint Eq.}',
+          '\\text{Step 2: Substitute to 1 variable} \\implies \\text{Set } f\'(x) = 0 \\implies \\text{Solve}'
+        ],
+        points: [
+          'Garden with 300m fence (all 4 sides): $2x+2y=300$, max area at $75\\text{ m} \\times 75\\text{ m}$.',
+          'Minimize cost ($A=75$, 3 brick sides @$10, 1 fence @$5): $C=20x+15y \\implies x=7.5, y=10$.',
+          'Canvas wind shelter ($V=250$, back + 2 square sides + top): $A=2x^2+2xy, x^2y=250 \\implies x=5, y=10$.'
+        ]
+      }
+    ],
+    questions: [
+      { q: 'If $f\'(a) > 0$, then the function $f(x)$ at $x = a$ is:', opts: ['Decreasing', 'Increasing', 'Concave down', 'Constant'], a: 1, exp: 'First Derivative Rule: $f\'(a) > 0$ implies $f$ is increasing at $x = a$.' },
+      { q: 'If $f\'\'(a) < 0$, then the graph of $f(x)$ at $x = a$ is:', opts: ['Concave up', 'Concave down', 'Increasing', 'At a local minimum'], a: 1, exp: 'Second Derivative Rule: $f\'\'(a) < 0$ means the graph is concave down.' },
+      { q: 'A point where a continuous graph changes from concave up to concave down (or vice versa) is called:', opts: ['A critical point', 'A relative maximum', 'An inflection point', 'A vertical asymptote'], a: 2, exp: 'An inflection point is where concavity changes.' },
+      { q: 'If $f\'(a) > 0$ and $f\'\'(a) < 0$, the graph near $x = a$ is:', opts: ['Increasing and concave up', 'Increasing and concave down', 'Decreasing and concave up', 'Decreasing and concave down'], a: 1, exp: '$f\' > 0$ means increasing; $f\'\' < 0$ means concave down.' },
+      { q: 'If $f\'(a) = 0$ and $f\'$ changes from positive to negative at $a$, then $f$ has:', opts: ['A local minimum at $a$', 'A local maximum at $a$', 'No local extremum at $a$', 'A discontinuity at $a$'], a: 1, exp: 'First Derivative Test: rising then falling creates a peak (local maximum).' },
+      { q: 'If $f\'(a) = 0$ and $f\'$ is positive on both sides of $a$, then $f$ has:', opts: ['A local maximum', 'A local minimum', 'No local extremum at $a$', 'An absolute maximum'], a: 2, exp: 'Since $f\'$ does not change sign, there is no local extremum at $a$.' },
+      { q: 'Find the critical numbers of $f(x) = 2x^3 - 3x^2 - 12x + 5$.', opts: ['$x = -1, 2$', '$x = 1, -2$', '$x = 0, 2$', '$x = -1, -2$'], a: 0, exp: '$f\'(x) = 6x^2 - 6x - 12 = 6(x - 2)(x + 1) = 0 \\implies x = -1, 2$.' },
+      { q: 'For $f(x) = 2x^3 - 3x^2 - 12x + 5$, what are the local maximum and local minimum values?', opts: ['Local max $= 12$, Local min $= -15$', 'Local max $= -15$, Local min $= 12$', 'Local max $= 5$, Local min $= -12$', 'Local max $= 10$, Local min $= -10$'], a: 0, exp: '$f(-1) = 12$ (local max) and $f(2) = -15$ (local min).' },
+      { q: 'By the Second Derivative Test, if $f\'(a) = 0$ and $f\'\'(a) > 0$, then $f$ has:', opts: ['A local maximum at $a$', 'A local minimum at $a$', 'An inflection point at $a$', 'No extremum'], a: 1, exp: 'Horizontal tangent + concave up ($\\cup$) $\\implies$ local minimum.' },
+      { q: 'For $f(x) = x^3 + 6x^2 + 9x$, find the critical points.', opts: ['$(-3, 0)$ and $(-1, -4)$', '$(3, 0)$ and $(1, 4)$', '$(-3, 4)$ and $(-1, 0)$', '$(0, 0)$ and $(-2, -2)$'], a: 0, exp: '$f\'(x) = 3(x+3)(x+1) = 0 \\implies x = -3, -1$. $f(-3)=0, f(-1)=-4$.' },
+      { q: 'For $f(x) = x^3 + 6x^2 + 9x$, classify the critical point at $x = -3$ using $f\'\'(x) = 6x + 12$.', opts: ['Local maximum', 'Local minimum', 'Inflection point', 'Inconclusive'], a: 0, exp: '$f\'\'(-3) = 6(-3) + 12 = -6 < 0 \\implies$ local maximum.' },
+      { q: 'For $f(x) = x^3 - x + 2$, find the inflection point.', opts: ['$(0, 2)$', '$(1, 2)$', '$(-1, 2)$', '$(0, 0)$'], a: 0, exp: '$f\'\'(x) = 6x = 0 \\implies x = 0$. $f(0) = 2$, so $(0, 2)$.' },
+      { q: 'For $f(x) = x^3 - 6x^2 + 12x - 5$, what happens at $x = 2$?', opts: ['Local maximum', 'Local minimum', 'Inflection point at $(2, 3)$ and no relative extrema', 'Vertical asymptote'], a: 2, exp: '$f\'(x) = 3(x-2)^2 \\ge 0$ everywhere, and $f\'\'(x) = 6x - 12$ changes sign at $x = 2$. $f(2) = 3$.' },
+      { q: 'For $f(x) = x^3 - 3x^2 - 9x + 1$ on $[-2, 6]$, where is the function decreasing?', opts: ['$(-1, 3)$', '$(-2, -1)$', '$(3, 6)$', '$(-2, 6)$'], a: 0, exp: '$f\'(x) = 3(x+1)(x-3) < 0$ on $(-1, 3)$.' },
+      { q: 'For $f(x) = x^3 - 3x^2 - 9x + 1$ on $[-2, 6]$, what is the absolute maximum?', opts: ['$(-1, 6)$', '$(6, 55)$', '$(3, -26)$', '$(-2, -1)$'], a: 1, exp: 'Comparing critical points and endpoints: $f(-2)=-1, f(-1)=6, f(3)=-26, f(6)=55$. Absolute max is $(6, 55)$.' },
+      { q: 'For $f(x) = x^3 - 3x^2 - 9x + 1$ on $[-2, 6]$, what is the absolute minimum?', opts: ['$(-2, -1)$', '$(3, -26)$', '$(1, -10)$', '$(-1, 6)$'], a: 1, exp: 'The smallest value on $[-2, 6]$ is $f(3) = -26$.' },
+      { q: 'For $f(x) = x^3 - 3x^2 - 9x + 1$, find the inflection point.', opts: ['$(1, -10)$', '$(0, 1)$', '$(3, -26)$', '$(-1, 6)$'], a: 0, exp: '$f\'\'(x) = 6x - 6 = 0 \\implies x = 1$. $f(1) = 1 - 3 - 9 + 1 = -10$.' },
+      { q: 'Find two positive numbers $x$ and $y$ that maximize $Q = x^2 y$ if $x + y = 6$.', opts: ['$x = 3, y = 3$', '$x = 4, y = 2$', '$x = 2, y = 4$', '$x = 5, y = 1$'], a: 1, exp: '$Q(x) = 6x^2 - x^3 \\implies Q\'(x) = 12x - 3x^2 = 0 \\implies x = 4$ (since $x > 0$), so $y = 2$.' },
+      { q: 'What are the dimensions of the rectangular garden of greatest area fenced on all 4 sides with $300\\text{ m}$ of fencing?', opts: ['$50\\text{ m} \\times 100\\text{ m}$', '$75\\text{ m} \\times 75\\text{ m}$', '$60\\text{ m} \\times 90\\text{ m}$', '$150\\text{ m} \\times 150\\text{ m}$'], a: 1, exp: '$2x+2y=300 \\implies y=150-x$. $A=150x-x^2 \\implies A\'=150-2x=0 \\implies x=75, y=75$.' },
+      { q: 'In the garden problem with $300\\text{ m}$ of fencing, what is the maximum possible area?', opts: ['$5625\\text{ m}^2$', '$4500\\text{ m}^2$', '$9000\\text{ m}^2$', '$2250\\text{ m}^2$'], a: 0, exp: '$A = 75 \\times 75 = 5625\\text{ m}^2$.' },
+      { q: 'A rectangular garden of area $75\\text{ ft}^2$ has 3 brick sides ($10/ft) and 1 fence side ($5/ft). What is the objective cost function $C$?', opts: ['$C = 20x + 15y$', '$C = 15x + 15y$', '$C = 10x + 5y$', '$C = 30x + 5y$'], a: 0, exp: '$C = 10(2x + y) + 5y = 20x + 15y$.' },
+      { q: 'For the $75\\text{ ft}^2$ garden minimizing $C = 20x + 15y$, what are the optimal dimensions?', opts: ['$x = 7.5\\text{ ft}, y = 10\\text{ ft}$', '$x = 10\\text{ ft}, y = 7.5\\text{ ft}$', '$x = 5\\text{ ft}, y = 15\\text{ ft}$', '$x = 8.66\\text{ ft}, y = 8.66\\text{ ft}$'], a: 0, exp: '$C(y) = \\frac{1500}{y} + 15y \\implies C\'(y) = -\\frac{1500}{y^2} + 15 = 0 \\implies y = 10, x = 7.5$.' },
+      { q: 'A canvas wind shelter has a back, two square sides ($x \\times x$), and a top, with volume $250\\text{ ft}^3$. What is the constraint equation?', opts: ['$x^2 y = 250$', '$2x^2 + 2xy = 250$', '$xy^2 = 250$', '$4xy = 250$'], a: 0, exp: 'Volume $= (\\text{square side area}) \\times \\text{length} = x^2 y = 250$.' },
+      { q: 'For the wind shelter with $A = 2x^2 + \\frac{500}{x}$, find the dimensions that minimize canvas.', opts: ['$x = 5\\text{ ft}, y = 10\\text{ ft}$', '$x = 10\\text{ ft}, y = 2.5\\text{ ft}$', '$x = 5\\text{ ft}, y = 5\\text{ ft}$', '$x = 4\\text{ ft}, y = 15.6\\text{ ft}$'], a: 0, exp: '$A\' = 4x - \\frac{500}{x^2} = 0 \\implies 4x^3 = 500 \\implies x^3 = 125 \\implies x = 5$, and $y = \\frac{250}{25} = 10$.' },
+      { q: 'Where is $f(x) = x^2 - 6x + 8$ increasing?', opts: ['$(3, \\infty)$', '$(-\\infty, 3)$', '$(2, 4)$', '$(-\\infty, \\infty)$'], a: 0, exp: '$f\'(x) = 2x - 6 > 0 \\implies x > 3$.' },
+      { q: 'Where is $f(x) = -x^2 + 4x + 1$ concave down?', opts: ['Nowhere', 'Everywhere $(-\\infty, \\infty)$', 'Only for $x > 2$', 'Only for $x < 2$'], a: 1, exp: '$f\'\'(x) = -2 < 0$ for all $x$, so it is concave down everywhere.' },
+      { q: 'What is the absolute maximum of $f(x) = -x^2 + 4x + 1$ on $(-\\infty, \\infty)$?', opts: ['$5$', '$2$', '$1$', '$4$'], a: 0, exp: '$f\'(x) = -2x + 4 = 0 \\implies x = 2$. $f(2) = -4 + 8 + 1 = 5$.' },
+      { q: 'If $f(x)$ has $f\'(x) < 0$ for $x < -1$, $f\'(-1) = 0$, and $f\'(x) > 0$ for $x > -1$, then $x = -1$ is:', opts: ['A local minimum', 'A local maximum', 'An inflection point', 'A vertical tangent'], a: 0, exp: 'Decreasing to the left and increasing to the right means a local minimum at $x = -1$.' },
+      { q: 'Find two positive numbers whose sum is $20$ and whose product is maximum.', opts: ['$10$ and $10$', '$8$ and $12$', '$5$ and $15$', '$9$ and $11$'], a: 0, exp: '$P(x) = x(20 - x) = 20x - x^2 \\implies P\'(x) = 20 - 2x = 0 \\implies x = 10, y = 10$.' },
+      { q: 'If $f\'\'(x) = 12x^2 - 24x$, what are the $x$-coordinates of the inflection points?', opts: ['$x = 0$ and $x = 2$', '$x = 0$ only', '$x = 2$ only', '$x = \\pm 2$'], a: 0, exp: '$12x(x - 2) = 0 \\implies x = 0, 2$; $f\'\'$ changes sign at both.' }
+    ]
+  },
+
+  // ==========================================================================
+  // TUTORIAL 4: LOGARITHM & EXPONENTIAL FUNCTIONS
+  // ==========================================================================
+  {
+    id: 't4',
+    short: 'Tutorial 4',
+    title: 'Logarithm & Exponential Functions',
+    subtitle: 'Exponential Laws, Number e, Natural Log ln(x), Derivatives, Log Differentiation & Growth/Decay',
+    review: [
+      {
+        heading: '1. Exponential Functions & The Number e',
+        tip: 'Exam Tip: e^u is NEVER equal to 0! When solving equations like e^x(x − 1) = 0, you can safely ignore e^x and only solve x − 1 = 0.',
+        formulas: [
+          '\\frac{d}{dx}(e^x) = e^x, \\qquad \\frac{d}{dx}(e^{g(x)}) = e^{g(x)} \\cdot g\'(x)',
+          '\\frac{d}{dx}(b^x) = (\\ln b) \\cdot b^x'
+        ],
+        points: [
+          'For $y = e^{kx}$: $(0,1)$ is on the graph, $e^{kx} > 0$ (never zero!), always concave up. Increasing if $k>0$, decreasing if $k<0$.'
+        ]
+      },
+      {
+        heading: '2. Natural Logarithm ln(x) & Properties (LI – LIV)',
+        tip: 'Exam Tip: Before differentiating a complicated log expression, expand it using LI–LIV first — it turns hard products/quotients into simple sums!',
+        formulas: [
+          '\\ln(e^x) = x, \\quad e^{\\ln x} = x \\;(x>0), \\quad \\ln 1 = 0, \\quad \\ln e = 1',
+          '\\text{LI: } \\ln(xy) = \\ln x + \\ln y, \\qquad \\text{LII: } \\ln(1/x) = -\\ln x',
+          '\\text{LIII: } \\ln(x/y) = \\ln x - \\ln y, \\qquad \\text{LIV: } \\ln(x^b) = b\\ln x',
+          '\\frac{d}{dx}(\\ln x) = \\frac{1}{x}, \\qquad \\frac{d}{dx}[\\ln g(x)] = \\frac{g\'(x)}{g(x)}'
+        ],
+        points: [
+          'Logarithmic Differentiation: take $\\ln$ of both sides, expand using LI–LIV, differentiate, then multiply by $f(x)$.'
+        ]
+      },
+      {
+        heading: '3. Differential Equation y\' = ky, Growth & Decay',
+        tip: 'Exam Tip: In P(t) = P₀ e^(kt), P₀ is always the initial amount at t = 0, and k is the growth (k > 0) or decay (k < 0) constant.',
+        formulas: [
+          'y\' = ky \\iff y = C e^{kx}',
+          'P(t) = P_0 e^{kt} \\quad (k > 0: \\text{ Growth}, \\; k < 0: \\text{ Decay})',
+          '\\text{Half-life } T: \\quad \\frac{1}{2} = e^{kT} \\implies T = \\frac{\\ln(0.5)}{k}'
+        ],
+        points: [
+          'Rate of disintegration at amount $P$: plug $P$ directly into $P\'(t) = k P(t)$!'
+        ]
+      }
+    ],
+    questions: [
+      { q: 'Write $\\left(\\frac{1}{81}\\right)^{x/2}$ in the form $3^{kx}$.', opts: ['$3^{-2x}$', '$3^{2x}$', '$3^{-4x}$', '$3^{-x/2}$'], a: 0, exp: '$\\frac{1}{81} = 3^{-4}$, so $(3^{-4})^{x/2} = 3^{-2x}$.' },
+      { q: 'Simplify $\\frac{2^{5x+1}}{2 \\cdot 2^{-x}}$ in the form $2^{kx}$.', opts: ['$2^{4x}$', '$2^{6x}$', '$2^{6x+2}$', '$2^{5x}$'], a: 1, exp: 'Denominator is $2^{1-x}$. Subtract exponents: $(5x+1) - (1-x) = 6x$, giving $2^{6x}$.' },
+      { q: 'For $y = b^x$ ($b > 0, b \\neq 1$), what is the $y$-intercept?', opts: ['$(0, 0)$', '$(0, 1)$', '$(1, 0)$', '$(0, b)$'], a: 1, exp: '$b^0 = 1$ for any $b \\neq 0$, so the $y$-intercept is $(0, 1)$.' },
+      { q: 'The exponential function $y = b^x$ is decreasing when:', opts: ['$b > 1$', '$0 < b < 1$', '$b = 1$', '$b < 0$'], a: 1, exp: 'When $0 < b < 1$ (e.g., $0.5^x$), the graph falls as $x$ increases.' },
+      { q: 'Solve $(2 - 3x)5^x + 4 \\cdot 5^x = 0$ for $x$.', opts: ['$x = 2$', '$x = 0$', '$x = -2$', '$x = \\frac{2}{3}$'], a: 0, exp: 'Factor $5^x[6 - 3x] = 0$. Since $5^x \\neq 0$, $6 - 3x = 0 \\implies x = 2$.' },
+      { q: 'What is the derivative of $f(x) = e^x$?', opts: ['$x e^{x-1}$', '$e^x$', '$\\ln x$', '$1$'], a: 1, exp: '$\\frac{d}{dx}(e^x) = e^x$.' },
+      { q: 'What is $\\frac{d}{dx}(b^x)$?', opts: ['$x b^{x-1}$', '$(\\ln b) b^x$', '$\\frac{b^x}{\\ln b}$', '$b^x$'], a: 1, exp: '$\\frac{d}{dx}(b^x) = (\\ln b) b^x$.' },
+      { q: 'Find the slope of the tangent line to $y = \\frac{e^x}{x + e^x}$ at $(0, 1)$.', opts: ['$-1$', '$1$', '$0$', '$-2$'], a: 0, exp: '$y\' = \\frac{e^x(x - 1)}{(x + e^x)^2}$. At $x = 0$: $\\frac{1(-1)}{(0+1)^2} = -1$.' },
+      { q: 'Find the equation of the tangent line to $y = \\frac{e^x}{x + e^x}$ at $(0, 1)$.', opts: ['$y = -x + 1$', '$y = x + 1$', '$y = -x - 1$', '$y = 1$'], a: 0, exp: 'With slope $-1$ and point $(0, 1)$: $y - 1 = -1(x - 0) \\implies y = -x + 1$.' },
+      { q: 'Differentiate $y = e^{x^3 + 4x + 5}$.', opts: ['$e^{x^3 + 4x + 5}$', '$(3x^2 + 4)e^{x^3 + 4x + 5}$', '$(3x^2 + 4)e^{3x^2 + 4}$', '$3x^2 e^{x^3 + 4x + 5}$'], a: 1, exp: 'Chain Rule: $\\frac{d}{dx}(e^{g(x)}) = e^{g(x)} g\'(x) = (3x^2 + 4)e^{x^3 + 4x + 5}$.' },
+      { q: 'Differentiate $g(x) = (e^{-2x} - 2x)^3$.', opts: ['$3(e^{-2x} - 2x)^2(-2e^{-2x} - 2)$', '$3(e^{-2x} - 2x)^2(e^{-2x} - 2)$', '$3(-2e^{-2x} - 2)^2$', '$-6(e^{-2x} - 2x)^2$'], a: 0, exp: 'General Power + Chain Rule: $3(e^{-2x} - 2x)^2 \\cdot (-2e^{-2x} - 2)$.' },
+      { q: 'Which statement is TRUE for $y = e^{kx}$ when $k < 0$?', opts: ['Always decreasing and concave up', 'Always decreasing and concave down', 'Crosses the $x$-axis at $x=1$', 'Passes through $(1, 0)$'], a: 0, exp: 'For $k < 0$, $y\' = ke^{kx} < 0$ (decreasing) and $y\'\' = k^2 e^{kx} > 0$ (concave up).' },
+      { q: 'What is the domain of $y = \\ln x$?', opts: ['$x > 0$', '$x \\ge 0$', 'All real numbers', '$x \\neq 0$'], a: 0, exp: '$\\ln x$ is defined only for strictly positive values of $x$ ($x > 0$).' },
+      { q: 'Simplify $e^{\\ln 3 - 2\\ln x}$.', opts: ['$\\frac{3}{x^2}$', '$3 - x^2$', '$3x^2$', '$\\frac{3}{2x}$'], a: 0, exp: '$e^{\\ln 3 - \\ln x^2} = e^{\\ln(3/x^2)} = \\frac{3}{x^2}$.' },
+      { q: 'Solve $(e^x)^2 \\cdot e^{2 - 3x} = 4$ for $x$.', opts: ['$x = 2 - \\ln 4$', '$x = \\ln 4 - 2$', '$x = 2 + \\ln 4$', '$x = \\ln 2$'], a: 0, exp: '$e^{2x + 2 - 3x} = 4 \\implies e^{2-x} = 4 \\implies 2 - x = \\ln 4 \\implies x = 2 - \\ln 4$.' },
+      { q: 'Solve $5 \\ln(2x) = 8$ for $x$.', opts: ['$x = \\frac{e^{1.6}}{2}$', '$x = 2e^{1.6}$', '$x = \\frac{e^{8}}{10}$', '$x = \\ln(1.6)$'], a: 0, exp: '$\\ln(2x) = 1.6 \\implies 2x = e^{1.6} \\implies x = \\frac{e^{1.6}}{2} \\approx 2.477$.' },
+      { q: 'Evaluate $\\log_{10}(1000)$.', opts: ['$2$', '$3$', '$4$', '$10$'], a: 1, exp: '$10^3 = 1000$, so $\\log_{10}(1000) = 3$.' },
+      { q: 'Find the critical values of $f(x) = -1 + (x - 1)^2 e^x$.', opts: ['$x = 1$ and $x = -1$', '$x = 1$ only', '$x = 0$ and $x = 1$', '$x = -1$ and $x = 2$'], a: 0, exp: '$f\'(x) = e^x(x - 1)(x + 1) = 0 \\implies x = 1, -1$ (since $e^x \\neq 0$).' },
+      { q: 'Differentiate $y = [\\ln(e^{2x} + 1)]^2$.', opts: ['$\\frac{4e^{2x} \\ln(e^{2x} + 1)}{e^{2x} + 1}$', '$\\frac{2 \\ln(e^{2x} + 1)}{e^{2x} + 1}$', '$\\frac{2e^{2x}}{e^{2x} + 1}$', '$2\\ln(e^{2x} + 1)$'], a: 0, exp: '$2\\ln(e^{2x}+1) \\cdot \\frac{1}{e^{2x}+1} \\cdot 2e^{2x} = \\frac{4e^{2x}\\ln(e^{2x}+1)}{e^{2x}+1}$.' },
+      { q: 'Find the relative maximum of $f(x) = \\frac{\\ln x + 1}{x}$ for $x > 0$.', opts: ['$(1, 1)$', '$(e, 2/e)$', '$(1, 0)$', '$(e, 1)$'], a: 0, exp: '$f\'(x) = -\\frac{\\ln x}{x^2} = 0 \\implies x = 1$. $f\'\'(1) = -1 < 0$ (max), and $f(1) = 1$.' },
+      { q: 'Write $5\\ln x - \\frac{1}{2}\\ln y + 3\\ln z$ as a single logarithm.', opts: ['$\\ln\\left(\\frac{x^5 z^3}{y^{1/2}}\\right)$', '$\\ln\\left(\\frac{x^5}{y^{1/2} z^3}\\right)$', '$\\ln(5x - 0.5y + 3z)$', '$\\ln\\left(\\frac{15xz}{y}\\right)$'], a: 0, exp: '$\\ln x^5 - \\ln y^{1/2} + \\ln z^3 = \\ln\\left(\\frac{x^5 z^3}{y^{1/2}}\\right)$.' },
+      { q: 'Differentiate $\\ln\\left[\\frac{\\sqrt{x}(x+1)^2(x+2)^3}{4x+1}\\right]$.', opts: ['$\\frac{1}{2x} + \\frac{2}{x+1} + \\frac{3}{x+2} - \\frac{4}{4x+1}$', '$\\frac{1}{2x} + \\frac{2}{x+1} + \\frac{3}{x+2} - \\frac{1}{4x+1}$', '$\\frac{1}{x} + \\frac{2}{x+1} + \\frac{3}{x+2} + \\frac{4}{4x+1}$', '$\\frac{1}{2\\sqrt{x}} + \\frac{2}{x+1} + \\frac{3}{x+2}$'], a: 0, exp: 'Expand: $\\frac{1}{2}\\ln x + 2\\ln(x+1) + 3\\ln(x+2) - \\ln(4x+1)$, then differentiate term by term.' },
+      { q: 'Using logarithmic differentiation on $f(x) = \\frac{(x-2)^3(x-3)^4}{(x+4)^5}$, what is $\\frac{f\'(x)}{f(x)}$?', opts: ['$\\frac{3}{x-2} + \\frac{4}{x-3} - \\frac{5}{x+4}$', '$\\frac{3}{x-2} + \\frac{4}{x-3} + \\frac{5}{x+4}$', '$3(x-2) + 4(x-3) - 5(x+4)$', '$\\frac{1}{x-2} + \\frac{1}{x-3} - \\frac{1}{x+4}$'], a: 0, exp: '$\\ln f(x) = 3\\ln(x-2) + 4\\ln(x-3) - 5\\ln(x+4) \\implies \\frac{f\'(x)}{f(x)} = \\frac{3}{x-2} + \\frac{4}{x-3} - \\frac{5}{x+4}$.' },
+      { q: 'Determine all solutions of the differential equation $y\' = \\frac{1}{3}y$.', opts: ['$y = Ce^{\\frac{1}{3}x}$', '$y = \\frac{1}{3}e^x + C$', '$y = Ce^{3x}$', '$y = \\frac{1}{3}x + C$'], a: 0, exp: 'Solutions of $y\' = ky$ have the form $y = Ce^{kx}$, so $y = Ce^{\\frac{1}{3}x}$.' },
+      { q: 'Find $f(x)$ such that $y\' = 3y$ and $f(0) = \\frac{1}{2}$.', opts: ['$f(x) = \\frac{1}{2}e^{3x}$', '$f(x) = 3e^{\\frac{1}{2}x}$', '$f(x) = e^{3x} + \\frac{1}{2}$', '$f(x) = \\frac{1}{2}e^{-3x}$'], a: 0, exp: '$f(x) = Ce^{3x}$. Since $f(0) = C = \\frac{1}{2}$, $f(x) = \\frac{1}{2}e^{3x}$.' },
+      { q: 'A 50 mg dose of quinine satisfies $Q\'(t) = -0.06Q(t)$. What is the formula for $Q(t)$?', opts: ['$Q(t) = 50e^{-0.06t}$', '$Q(t) = 50e^{0.06t}$', '$Q(t) = -0.06e^{50t}$', '$Q(t) = 50 - 0.06t$'], a: 0, exp: 'Initial amount $C = 50$ and decay constant $k = -0.06$, so $Q(t) = 50e^{-0.06t}$.' },
+      { q: 'For $Q(t) = 50e^{-0.06t}$, what is the half-life of quinine in the body?', opts: ['$11.5\\text{ hours}$', '$26.8\\text{ hours}$', '$8.3\\text{ hours}$', '$25\\text{ hours}$'], a: 0, exp: '$0.5 = e^{-0.06t} \\implies t = \\frac{\\ln(0.5)}{-0.06} \\approx 11.55\\text{ hours}$.' },
+      { q: 'Radium-226 satisfies $P\'(t) = -0.00043P(t)$ with $P(0) = 12\\text{ g}$. How fast is it disintegrating when $1\\text{ g}$ remains?', opts: ['$0.00043\\text{ g/year}$', '$0.00516\\text{ g/year}$', '$12\\text{ g/year}$', '$0.004\\text{ g/year}$'], a: 0, exp: 'Plug $P(t) = 1$ into $P\'(t) = -0.00043(1) = -0.00043\\text{ g/year}$.' },
+      { q: 'Radium-226 ($P(0) = 12\\text{ g}$) has a half-life of $1612$ years. How much remains after $3224$ years?', opts: ['$6\\text{ g}$', '$3\\text{ g}$', '$1.5\\text{ g}$', '$4\\text{ g}$'], a: 1, exp: '$3224$ years is 2 half-lives: $12 \\to 6 \\to 3\\text{ g}$.' },
+      { q: 'Which property is TRUE about the graph of $y = \\ln x$?', opts: ['Increasing and concave down', 'Increasing and concave up', 'Decreasing and concave down', 'Passes through $(0, 1)$'], a: 0, exp: '$(\\ln x)\' = \\frac{1}{x} > 0$ (increasing) and $(\\ln x)\'\' = -\\frac{1}{x^2} < 0$ (concave down).' }
+    ]
+  },
+
+  // ==========================================================================
+  // TUTORIAL 5: INTEGRATION
+  // ==========================================================================
+  {
+    id: 't5',
+    short: 'Tutorial 5',
+    title: 'Integration',
+    subtitle: 'Antiderivatives, Indefinite & Definite Integrals, FTC, Areas Between Curves & Average Value',
+    review: [
+      {
+        heading: '1. Antiderivatives & Basic Integration Rules',
+        tip: 'Exam Tip: Always include the constant of integration + C for indefinite integrals, and remember that ∫(1/x) dx = ln|x| + C (Power Rule fails for r = −1).',
+        formulas: [
+          '\\int x^r\\,dx = \\frac{1}{r+1}x^{r+1} + C \\quad (r \\neq -1)',
+          '\\int e^{kx}\\,dx = \\frac{1}{k}e^{kx} + C \\quad (k \\neq 0), \\qquad \\int \\frac{1}{x}\\,dx = \\ln|x| + C'
+        ],
+        points: [
+          'To find $C$ in an initial value problem (e.g., $f(1) = 3$), integrate first, then plug in the given point.',
+          'Motion: $s(t) = \\int v(t)\\,dt$.'
+        ]
+      },
+      {
+        heading: '2. Definite Integrals & Fundamental Theorem of Calculus',
+        tip: 'Exam Tip: Definite integrals give SIGNED area (area above x-axis minus area below x-axis). No + C is needed because it cancels in F(b) − F(a).',
+        formulas: [
+          '\\int_a^b f(x)\\,dx = F(b) - F(a)',
+          '\\int_a^b f(x)\\,dx = [\\text{Area above } x\\text{-axis}] - [\\text{Area below } x\\text{-axis}]'
+        ],
+        points: [
+          'Net Change: $\\int_a^b r(t)\\,dt$ gives the total change in a quantity over $[a, b]$.'
+        ]
+      },
+      {
+        heading: '3. Area Between Two Curves & Average Value',
+        tip: 'Exam Tip: If two curves cross inside [a, b], split the integral at the intersection point so you always integrate (Top Curve − Bottom Curve).',
+        formulas: [
+          '\\text{Area Between Curves: } A = \\int_a^b [f_{\\text{top}}(x) - g_{\\text{bottom}}(x)]\\,dx',
+          '\\text{Average Value on } [a, b]: \\quad f_{\\text{avg}} = \\frac{1}{b - a} \\int_a^b f(x)\\,dx'
+        ],
+        points: [
+          'Always find intersection points by setting $f(x) = g(x)$ to determine limits of integration or splitting points.'
+        ]
+      }
+    ],
+    questions: [
+      { q: 'Find all antiderivatives of $f(x) = 9x^8$.', opts: ['$x^9 + C$', '$72x^7 + C$', '$9x^9 + C$', '$\\frac{9}{8}x^9 + C$'], a: 0, exp: '$\\int 9x^8\\,dx = 9 \\cdot \\frac{x^9}{9} + C = x^9 + C$.' },
+      { q: 'Evaluate $\\int (x - 2x^2 + \\frac{1}{3x})\\,dx$.', opts: ['$\\frac{x^2}{2} - \\frac{2x^3}{3} + \\frac{1}{3}\\ln|x| + C$', '$\\frac{x^2}{2} - \\frac{2x^3}{3} + 3\\ln|x| + C$', '$x^2 - 2x^3 + \\frac{1}{3}\\ln|x| + C$', '$\\frac{x^2}{2} - \\frac{2x^3}{3} - \\frac{1}{3x^2} + C$'], a: 0, exp: 'Integrate term by term: $\\frac{x^2}{2} - \\frac{2}{3}x^3 + \\frac{1}{3}\\ln|x| + C$.' },
+      { q: 'Evaluate $\\int e^{5x}\\,dx$.', opts: ['$5e^{5x} + C$', '$\\frac{1}{5}e^{5x} + C$', '$e^{5x} + C$', '$\\frac{1}{5}e^{5x+1} + C$'], a: 1, exp: 'Rule: $\\int e^{kx}\\,dx = \\frac{1}{k}e^{kx} + C$.' },
+      { q: 'Find $f(x)$ if $f\'(x) = x^2 + \\sqrt{x}$ and $f(1) = 3$.', opts: ['$\\frac{x^3}{3} + \\frac{2x^{3/2}}{3} + 2$', '$\\frac{x^3}{3} + \\frac{2x^{3/2}}{3} + 3$', '$\\frac{x^3}{3} + \\frac{x^{3/2}}{3} + 2$', '$2x + \\frac{1}{2\\sqrt{x}} + 2$'], a: 0, exp: '$f(x) = \\frac{x^3}{3} + \\frac{2}{3}x^{3/2} + C$. $f(1) = \\frac{1}{3} + \\frac{2}{3} + C = 1 + C = 3 \\implies C = 2$.' },
+      { q: 'A rock is dropped from a 400-ft cliff with velocity $v(t) = -32t\\text{ ft/s}$. Find its height $s(t)$.', opts: ['$s(t) = -16t^2 + 400$', '$s(t) = -32t^2 + 400$', '$s(t) = -16t^2 - 400$', '$s(t) = 16t^2 + 400$'], a: 0, exp: '$s(t) = \\int -32t\\,dt = -16t^2 + C$. $s(0) = 400 \\implies C = 400$.' },
+      { q: 'For the rock with $s(t) = -16t^2 + 400$, how long does it take to hit the ground?', opts: ['$5\\text{ seconds}$', '$10\\text{ seconds}$', '$25\\text{ seconds}$', '$4\\text{ seconds}$'], a: 0, exp: '$-16t^2 + 400 = 0 \\implies t^2 = 25 \\implies t = 5\\text{ s}$.' },
+      { q: 'For the rock with $v(t) = -32t$, what is its velocity when it hits the ground at $t = 5$?', opts: ['$-160\\text{ ft/s}$', '$160\\text{ ft/s}$', '$-80\\text{ ft/s}$', '$-32\\text{ ft/s}$'], a: 0, exp: '$v(5) = -32(5) = -160\\text{ ft/s}$.' },
+      { q: 'Evaluate $\\int_0^1 (x + 0.5)\\,dx$.', opts: ['$1$', '$0.5$', '$1.5$', '$2$'], a: 0, exp: '$[\\frac{x^2}{2} + 0.5x]_0^1 = 0.5 + 0.5 = 1$.' },
+      { q: 'Evaluate $\\int_{-1}^1 x\\,dx$.', opts: ['$0$', '$1$', '$-1$', '$0.5$'], a: 0, exp: 'The area above the $x$-axis ($0.5$) cancels the area below ($0.5$), giving $0$.' },
+      { q: 'If $F(x)$ is an antiderivative of $f(x)$, the Fundamental Theorem of Calculus states that $\\int_a^b f(x)\\,dx =$', opts: ['$F(a) - F(b)$', '$F(b) - F(a)$', '$F\'(b) - F\'(a)$', '$F(b) + F(a)$'], a: 1, exp: 'FTC: $\\int_a^b f(x)\\,dx = F(b) - F(a)$.' },
+      { q: 'Evaluate $\\int_0^1 (3x^{1/3} - 1 - e^{0.5x})\\,dx$ (approx.).', opts: ['$-0.047$', '$2.047$', '$0.047$', '$-2.047$'], a: 0, exp: '$F(x) = \\frac{9}{4}x^{4/3} - x - 2e^{0.5x}$. $F(1) - F(0) \\approx -2.047 - (-2) = -0.047$.' },
+      { q: 'Food temperature drops at rate $r(t) = 12 + \\frac{4}{(t+3)^2}$ °F/hr. What does $\\int_0^2 r(t)\\,dt$ represent?', opts: ['Temperature at $t = 2$', 'Total drop in temperature from $t = 0$ to $t = 2$', 'Average rate of cooling', 'Initial temperature'], a: 1, exp: 'The definite integral of a rate of change gives the total net change over $[0, 2]$.' },
+      { q: 'Evaluate $\\int_0^2 \\left(12 + \\frac{4}{(t+3)^2}\\right)\\,dt$.', opts: ['$24.533$', '$24$', '$22.667$', '$25.333$'], a: 0, exp: '$[12t - \\frac{4}{t+3}]_0^2 = (24 - \\frac{4}{5}) - (0 - \\frac{4}{3}) = \\frac{116}{5} + \\frac{4}{3} \\approx 24.533$.' },
+      { q: 'Find the area enclosed by $f(x) = x^2 + 5x - 7$ and $g(x) = -x^2 + 5x + 1$.', opts: ['$\\frac{64}{3}$', '$\\frac{32}{3}$', '$16$', '$\\frac{128}{3}$'], a: 0, exp: 'Intersect at $x = \\pm 2$. $g(x) \\ge f(x)$ on $[-2, 2]$. $\\int_{-2}^2 (8 - 2x^2)\\,dx = [8x - \\frac{2}{3}x^3]_{-2}^2 = \\frac{64}{3}$.' },
+      { q: 'To find the total area between $y = x^2 - 3x$ and the $x$-axis from $x = 0$ to $x = 4$, you must:', opts: ['Evaluate $\\int_0^4 (x^2 - 3x)\\,dx$', 'Split at $x = 3$: $\\int_0^3 (-(x^2-3x))\\,dx + \\int_3^4 (x^2-3x)\\,dx$', 'Evaluate $\\int_0^3 (x^2 - 3x)\\,dx$', 'Multiply by 2'], a: 1, exp: '$y = x^2 - 3x$ is below the $x$-axis on $[0, 3]$ and above on $[3, 4]$, so we split at $x = 3$.' },
+      { q: 'What is the total area between $y = x^2 - 3x$ and the $x$-axis from $x = 0$ to $x = 4$?', opts: ['$6.333$', '$4.5$', '$2.667$', '$1.833$'], a: 0, exp: 'Area on $[0, 3]$ is $4.5$; area on $[3, 4]$ is $1.833$. Total $= 4.5 + 1.833 = 6.333$.' },
+      { q: 'Two rockets have velocities $v_1(t) \\ge v_2(t)$ for $0 \\le t \\le 10$. What does $\\int_0^{10} [v_1(t) - v_2(t)]\\,dt$ represent?', opts: ['How much higher rocket 1 is than rocket 2 at $t = 10$ (assuming same start)', 'Average velocity of both rockets', 'Acceleration difference', 'Sum of their heights'], a: 0, exp: '$\\int_0^{10}(v_1 - v_2)\\,dt = [s_1(t) - s_2(t)]_0^{10}$, the difference in displacement.' },
+      { q: 'What is the formula for the average value of $f(x)$ over $[a, b]$?', opts: ['$\\frac{1}{b-a}\\int_a^b f(x)\\,dx$', '$(b-a)\\int_a^b f(x)\\,dx$', '$\\frac{f(b) - f(a)}{b - a}$', '$\\int_a^b f(x)\\,dx$'], a: 0, exp: 'Average value $= \\frac{1}{b-a} \\int_a^b f(x)\\,dx$.' },
+      { q: 'Find the average value of $f(x) = 1 - x$ over $-1 \\le x \\le 1$.', opts: ['$1$', '$0$', '$2$', '$0.5$'], a: 0, exp: '$\\frac{1}{1 - (-1)} \\int_{-1}^1 (1 - x)\\,dx = \\frac{1}{2}[x - \\frac{x^2}{2}]_{-1}^1 = \\frac{1}{2}(0.5 + 1.5) = 1$.' },
+      { q: 'During a 12-hour period, temperature is $T(t) = 47 + 4t - \\frac{1}{3}t^2$. What is the average temperature?', opts: ['$55$ degrees', '$47$ degrees', '$60$ degrees', '$51$ degrees'], a: 0, exp: '$\\frac{1}{12}[47t + 2t^2 - \\frac{t^3}{9}]_0^{12} = \\frac{1}{12}(564 + 288 - 192) = \\frac{660}{12} = 55$.' },
+      { q: 'Evaluate $\\int 6x^2\\,dx$.', opts: ['$2x^3 + C$', '$12x + C$', '$6x^3 + C$', '$3x^3 + C$'], a: 0, exp: '$6 \\cdot \\frac{x^3}{3} + C = 2x^3 + C$.' },
+      { q: 'Evaluate $\\int_1^e \\frac{1}{x}\\,dx$.', opts: ['$1$', '$0$', '$e$', '$e - 1$'], a: 0, exp: '$[\\ln|x|]_1^e = \\ln e - \\ln 1 = 1 - 0 = 1$.' },
+      { q: 'Evaluate $\\int_0^2 3x^2\\,dx$.', opts: ['$8$', '$6$', '$12$', '$4$'], a: 0, exp: '$[x^3]_0^2 = 2^3 - 0 = 8$.' },
+      { q: 'Evaluate $\\int (4e^{2x} - 3)\\,dx$.', opts: ['$2e^{2x} - 3x + C$', '$8e^{2x} - 3x + C$', '$4e^{2x} - 3x + C$', '$2e^{2x} + C$'], a: 0, exp: '$4 \\cdot \\frac{1}{2}e^{2x} - 3x + C = 2e^{2x} - 3x + C$.' },
+      { q: 'If $\\int_1^5 f(x)\\,dx = 10$ and $\\int_1^5 g(x)\\,dx = 4$, find $\\int_1^5 [2f(x) - g(x)]\\,dx$.', opts: ['$16$', '$14$', '$6$', '$24$'], a: 0, exp: '$2(10) - 4 = 16$.' },
+      { q: 'Evaluate $\\int x^{-1/2}\\,dx$.', opts: ['$2\\sqrt{x} + C$', '$\\frac{1}{2}\\sqrt{x} + C$', '$-\\frac{1}{2}x^{-3/2} + C$', '$\\sqrt{x} + C$'], a: 0, exp: '$\\frac{x^{1/2}}{1/2} + C = 2\\sqrt{x} + C$.' },
+      { q: 'If $F\'(x) = 0$ for all $x$ in an interval $I$, then $F(x)$ must be:', opts: ['$0$', 'A constant $C$', 'A linear function $ax$', 'Undefined'], a: 1, exp: 'Theorem II: If $F\'(x) = 0$ on $I$, then $F(x) = C$ for some constant $C$.' },
+      { q: 'Find the area under $y = 2x$ from $x = 0$ to $x = 3$.', opts: ['$9$', '$6$', '$18$', '$4.5$'], a: 0, exp: '$\\int_0^3 2x\\,dx = [x^2]_0^3 = 9$.' },
+      { q: 'Find the average value of $f(x) = x^2$ on $[0, 3]$.', opts: ['$3$', '$9$', '$4.5$', '$27$'], a: 0, exp: '$\\frac{1}{3 - 0}\\int_0^3 x^2\\,dx = \\frac{1}{3}[\\frac{x^3}{3}]_0^3 = \\frac{1}{3}(9) = 3$.' },
+      { q: 'Evaluate $\\int_0^{\\ln 2} e^x\\,dx$.', opts: ['$1$', '$2$', '$\\ln 2$', '$e^2 - 1$'], a: 0, exp: '$[e^x]_0^{\\ln 2} = e^{\\ln 2} - e^0 = 2 - 1 = 1$.' }
+    ]
+  },
+
+  // ==========================================================================
+  // TUTORIAL 6: THE TRIGONOMETRIC FUNCTIONS
+  // ==========================================================================
+  {
+    id: 't6',
+    short: 'Tutorial 6',
+    title: 'The Trigonometric Functions',
+    subtitle: 'Radians, Unit Circle, Identities, Derivatives & Integrals of Trig Functions & Applications',
+    review: [
+      {
+        heading: '1. Radians, Degrees & Unit Circle',
+        tip: 'Exam Tip: Calculus formulas for trig functions ONLY work in radians! Counter-clockwise angles are positive; clockwise angles are negative.',
+        formulas: [
+          'd^\\circ = d \\times \\frac{\\pi}{180}\\text{ rad}, \\qquad 180^\\circ = \\pi, \\quad 360^\\circ = 2\\pi',
+          '\\cos^2 t + \\sin^2 t = 1, \\qquad \\tan^2 t + 1 = \\sec^2 t'
+        ],
+        points: [
+          'Even/Odd: $\\cos(-t) = \\cos t$ (even), $\\sin(-t) = -\\sin t$ (odd).',
+          'Cofunction: $\\cos(\\frac{\\pi}{2} - t) = \\sin t$, $\\sin(\\frac{\\pi}{2} - t) = \\cos t$.',
+          'Definitions: $\\tan t = \\frac{\\sin t}{\\cos t}$, $\\cot t = \\frac{\\cos t}{\\sin t}$, $\\sec t = \\frac{1}{\\cos t}$, $\\csc t = \\frac{1}{\\sin t}$.'
+        ]
+      },
+      {
+        heading: '2. Differentiation of Trigonometric Functions',
+        tip: 'Exam Tip: Never forget the Chain Rule factor g′(t) when differentiating sin(g(t)), cos(g(t)), or tan(g(t)). Note the minus sign in d/dt(cos t) = −sin t.',
+        formulas: [
+          '\\frac{d}{dt}[\\sin g(t)] = [\\cos g(t)] \\cdot g\'(t)',
+          '\\frac{d}{dt}[\\cos g(t)] = [-\\sin g(t)] \\cdot g\'(t)',
+          '\\frac{d}{dt}[\\tan g(t)] = [\\sec^2 g(t)] \\cdot g\'(t)'
+        ],
+        points: [
+          'Blood pressure $P = 100 + 20\\cos(6t)$: set $P\' = -120\\sin(6t) = 0$ to find max ($120$) and min ($80$).'
+        ]
+      },
+      {
+        heading: '3. Integration of Sine & Cosine',
+        tip: 'Exam Tip: Watch the signs! The integral of sin(x) is −cos(x) + C (negative), while the integral of cos(x) is +sin(x) + C (positive).',
+        formulas: [
+          '\\int \\sin(ax + b)\\,dx = -\\frac{1}{a}\\cos(ax + b) + C',
+          '\\int \\cos(ax + b)\\,dx = \\frac{1}{a}\\sin(ax + b) + C'
+        ],
+        points: [
+          'Remember: $\\int \\sin x\\,dx = -\\cos x + C$ (negative!), while $\\int \\cos x\\,dx = \\sin x + C$ (positive!).'
+        ]
+      }
+    ],
+    questions: [
+      { q: 'Convert $450^\\circ$ to radian measure.', opts: ['$\\frac{5\\pi}{2}$', '$\\frac{3\\pi}{2}$', '$\\frac{5\\pi}{4}$', '$2\\pi$'], a: 0, exp: '$450 \\times \\frac{\\pi}{180} = \\frac{5\\pi}{2}$.' },
+      { q: 'Convert $-210^\\circ$ to radian measure.', opts: ['$-\\frac{7\\pi}{6}$', '$-\\frac{5\\pi}{6}$', '$\\frac{7\\pi}{6}$', '$-\\frac{4\\pi}{3}$'], a: 0, exp: '$-210 \\times \\frac{\\pi}{180} = -\\frac{7\\pi}{6}$.' },
+      { q: 'An angle measured clockwise consisting of one full revolution plus one half-revolution has radian measure:', opts: ['$3\\pi$', '$-3\\pi$', '$-\\frac{3\\pi}{2}$', '$-2\\pi$'], a: 1, exp: 'Clockwise is negative: $-(2\\pi + \\pi) = -3\\pi$.' },
+      { q: 'What is $270^\\circ$ in radians?', opts: ['$\\frac{\\pi}{2}$', '$\\pi$', '$\\frac{3\\pi}{2}$', '$2\\pi$'], a: 2, exp: '$270^\\circ$ is three quarter-revolutions $= \\frac{3\\pi}{2}$.' },
+      { q: 'On the unit circle $x^2 + y^2 = 1$, a point determined by angle $t$ has coordinates:', opts: ['$(\\sin t, \\cos t)$', '$(\\cos t, \\sin t)$', '$(\\tan t, \\sec t)$', '$(\\cos t, -\\sin t)$'], a: 1, exp: '$x = \\cos t$ and $y = \\sin t$ on the unit circle.' },
+      { q: 'In a right triangle, if $\\sin t = \\frac{1}{4}$ and $t$ is acute, find $\\cos t$.', opts: ['$\\frac{\\sqrt{15}}{4}$', '$\\frac{3}{4}$', '$\\frac{\\sqrt{17}}{4}$', '$\\frac{15}{16}$'], a: 0, exp: '$\\cos^2 t = 1 - \\frac{1}{16} = \\frac{15}{16} \\implies \\cos t = \\frac{\\sqrt{15}}{4}$.' },
+      { q: 'In a right triangle with angle $t = 0.4\\text{ rad}$ and adjacent side $a = 10$, find the hypotenuse $c$.', opts: ['$c = \\frac{10}{\\cos(0.4)} \\approx 10.9$', '$c = 10\\cos(0.4) \\approx 9.2$', '$c = \\frac{10}{\\sin(0.4)}$', '$c = 10\\tan(0.4)$'], a: 0, exp: '$\\cos(0.4) = \\frac{10}{c} \\implies c = \\frac{10}{\\cos(0.4)} \\approx 10.9$.' },
+      { q: 'Find $t$ in $[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$ such that $\\sin t = -\\sin(\\frac{3\\pi}{8})$.', opts: ['$t = -\\frac{3\\pi}{8}$', '$t = \\frac{3\\pi}{8}$', '$t = \\frac{5\\pi}{8}$', '$t = -\\frac{\\pi}{8}$'], a: 0, exp: 'Since $\\sin(-t) = -\\sin t$, we have $t = -\\frac{3\\pi}{8}$.' },
+      { q: 'Which identity is ALWAYS true?', opts: ['$\\cos(-t) = -\\cos t$', '$\\sin(-t) = \\sin t$', '$\\cos(\\frac{\\pi}{2} - t) = \\sin t$', '$\\tan^2 t - 1 = \\sec^2 t$'], a: 2, exp: 'Cofunction identity: $\\cos(\\frac{\\pi}{2} - t) = \\sin t$.' },
+      { q: 'What is $\\frac{d}{dt}(\\sin t)$?', opts: ['$-\\cos t$', '$\\cos t$', '$\\sec^2 t$', '$-\\sin t$'], a: 1, exp: '$\\frac{d}{dt}(\\sin t) = \\cos t$.' },
+      { q: 'What is $\\frac{d}{dt}(\\cos t)$?', opts: ['$\\sin t$', '$-\\sin t$', '$\\cos t$', '$-\\sec^2 t$'], a: 1, exp: '$\\frac{d}{dt}(\\cos t) = -\\sin t$.' },
+      { q: 'Differentiate $y = e^{\\cos x}$.', opts: ['$-(\\sin x) e^{\\cos x}$', '$(\\sin x) e^{\\cos x}$', '$e^{-\\sin x}$', '$(\\cos x) e^{\\cos x}$'], a: 0, exp: 'Chain Rule: $e^{\\cos x} \\cdot \\frac{d}{dx}(\\cos x) = -(\\sin x) e^{\\cos x}$.' },
+      { q: 'Differentiate $y = \\sqrt[3]{\\sin(\\pi t)}$.', opts: ['$\\frac{\\pi}{3}(\\sin \\pi t)^{-2/3} \\cos(\\pi t)$', '$\\frac{1}{3}(\\sin \\pi t)^{-2/3} \\cos(\\pi t)$', '$\\frac{\\pi}{3}(\\cos \\pi t)^{-2/3}$', '$3\\pi(\\sin \\pi t)^2 \\cos(\\pi t)$'], a: 0, exp: '$\\frac{1}{3}(\\sin \\pi t)^{-2/3} \\cdot (\\cos \\pi t) \\cdot \\pi$.' },
+      { q: 'Blood pressure is $P(t) = 100 + 20\\cos(6t)$. What is $P\'(t)$?', opts: ['$-120\\sin(6t)$', '$120\\sin(6t)$', '$-20\\sin(6t)$', '$100 - 120\\sin(6t)$'], a: 0, exp: '$P\'(t) = 20(-\\sin 6t)(6) = -120\\sin(6t)$.' },
+      { q: 'For $P(t) = 100 + 20\\cos(6t)$, what are the maximum (systolic) and minimum (diastolic) pressures?', opts: ['Max $= 120$, Min $= 80$', 'Max $= 100$, Min $= 20$', 'Max $= 120$, Min $= 20$', 'Max $= 140$, Min $= 60$'], a: 0, exp: 'Since $\\cos(6t)$ ranges from $-1$ to $1$, $P$ cycles between $100+20=120$ and $100-20=80$.' },
+      { q: 'If $f(t) = 54 + 23\\sin\\left[\\frac{2\\pi}{52}(t - 12)\\right]$, what is $f\'(t)$?', opts: ['$\\frac{23\\pi}{26}\\cos\\left[\\frac{\\pi}{26}(t - 12)\\right]$', '$23\\cos\\left[\\frac{\\pi}{26}(t - 12)\\right]$', '$-\\frac{23\\pi}{26}\\cos\\left[\\frac{\\pi}{26}(t - 12)\\right]$', '$\\frac{23}{26}\\cos\\left[\\frac{\\pi}{26}(t - 12)\\right]$'], a: 0, exp: 'Chain Rule: $23 \\cos[\\frac{2\\pi}{52}(t-12)] \\cdot \\frac{2\\pi}{52} = \\frac{23\\pi}{26}\\cos[\\frac{\\pi}{26}(t-12)]$.' },
+      { q: 'Which identity relates $\\tan t$ and $\\sec t$?', opts: ['$\\tan^2 t + 1 = \\sec^2 t$', '$\\tan^2 t + \\sec^2 t = 1$', '$1 - \\tan^2 t = \\sec^2 t$', '$\\tan t = \\sec t$'], a: 0, exp: 'Dividing $\\sin^2 t + \\cos^2 t = 1$ by $\\cos^2 t$ gives $\\tan^2 t + 1 = \\sec^2 t$.' },
+      { q: 'In a right triangle with $\\angle BAC = 90^\\circ$, $\\angle ACB = 40^\\circ$, and $AC = 75\\text{ ft}$, the river width $r = AB$ is:', opts: ['$75\\tan 40^\\circ$', '$75\\cos 40^\\circ$', '$75\\sin 40^\\circ$', '$\\frac{75}{\\tan 40^\\circ}$'], a: 0, exp: '$\\tan 40^\\circ = \\frac{\\text{opp}}{\\text{adj}} = \\frac{r}{75} \\implies r = 75\\tan 40^\\circ$.' },
+      { q: 'What is $\\frac{d}{dt}(\\tan t)$?', opts: ['$\\sec^2 t$', '$\\sec t \\tan t$', '$-\\csc^2 t$', '$\\cot t$'], a: 0, exp: '$\\frac{d}{dt}(\\tan t) = \\frac{1}{\\cos^2 t} = \\sec^2 t$.' },
+      { q: 'Differentiate $y = 2\\tan(\\sqrt{x^2 - 4})$.', opts: ['$\\frac{2x\\sec^2(\\sqrt{x^2 - 4})}{\\sqrt{x^2 - 4}}$', '$\\frac{x\\sec^2(\\sqrt{x^2 - 4})}{\\sqrt{x^2 - 4}}$', '$2\\sec^2(\\sqrt{x^2 - 4})$', '$\\frac{4x\\sec^2(\\sqrt{x^2 - 4})}{\\sqrt{x^2 - 4}}$'], a: 0, exp: '$2\\sec^2(\\sqrt{x^2-4}) \\cdot \\frac{1}{2}(x^2-4)^{-1/2}(2x) = \\frac{2x\\sec^2(\\sqrt{x^2-4})}{\\sqrt{x^2-4}}$.' },
+      { q: 'Evaluate $\\int \\left(\\sin(2x+1) + 2e^{2x-1} + \\frac{1}{3x}\\right)\\,dx$.', opts: ['$-\\frac{1}{2}\\cos(2x+1) + e^{2x-1} + \\frac{1}{3}\\ln|x| + C$', '$\\frac{1}{2}\\cos(2x+1) + e^{2x-1} + \\frac{1}{3}\\ln|x| + C$', '$-2\\cos(2x+1) + 4e^{2x-1} + \\frac{1}{3}\\ln|x| + C$', '$-\\frac{1}{2}\\cos(2x+1) + 2e^{2x-1} + \\frac{1}{3}\\ln|x| + C$'], a: 0, exp: 'Integrate each term: $-\\frac{1}{2}\\cos(2x+1) + 2(\\frac{1}{2}e^{2x-1}) + \\frac{1}{3}\\ln|x| + C$.' },
+      { q: 'Evaluate $\\int \\cos(3x)\\,dx$.', opts: ['$\\frac{1}{3}\\sin(3x) + C$', '$-\\frac{1}{3}\\sin(3x) + C$', '$3\\sin(3x) + C$', '$-3\\sin(3x) + C$'], a: 0, exp: '$\\int \\cos(3x)\\,dx = \\frac{1}{3}\\sin(3x) + C$.' },
+      { q: 'Evaluate $\\int_0^{\\pi/2} \\sin x\\,dx$.', opts: ['$1$', '$0$', '$-1$', '$2$'], a: 0, exp: '$[-\\cos x]_0^{\\pi/2} = -\\cos(\\frac{\\pi}{2}) - (-\\cos 0) = 0 + 1 = 1$.' },
+      { q: 'Evaluate $\\int_0^{\\pi} \\cos x\\,dx$.', opts: ['$0$', '$1$', '$2$', '$-2$'], a: 0, exp: '$[\\sin x]_0^{\\pi} = \\sin(\\pi) - \\sin(0) = 0 - 0 = 0$.' },
+      { q: 'Differentiate $f(x) = \\sin(x^2)$.', opts: ['$2x\\cos(x^2)$', '$\\cos(2x)$', '$-2x\\cos(x^2)$', '$2\\cos(x^2)$'], a: 0, exp: 'Chain Rule: $\\cos(x^2) \\cdot 2x = 2x\\cos(x^2)$.' },
+      { q: 'Differentiate $f(x) = \\tan(5x)$.', opts: ['$5\\sec^2(5x)$', '$\\sec^2(5x)$', '$5\\sec(5x)$', '$-5\\sec^2(5x)$'], a: 0, exp: 'Chain Rule: $\\sec^2(5x) \\cdot 5 = 5\\sec^2(5x)$.' },
+      { q: 'Where does $y = \\tan x$ have vertical asymptotes?', opts: ['$x = \\pm \\frac{\\pi}{2}, \\pm \\frac{3\\pi}{2}, \\ldots$', '$x = 0, \\pm \\pi, \\pm 2\\pi, \\ldots$', 'Nowhere', '$x = \\pm 1$'], a: 0, exp: '$\\tan x = \\frac{\\sin x}{\\cos x}$ is undefined where $\\cos x = 0$, i.e., $x = \\pm\\frac{\\pi}{2}, \\pm\\frac{3\\pi}{2}, \\ldots$' },
+      { q: 'Differentiate $f(x) = x \\sin x$.', opts: ['$\\sin x + x\\cos x$', '$\\cos x$', '$\\sin x - x\\cos x$', '$x\\cos x$'], a: 0, exp: 'Product Rule: $(1)\\sin x + x(\\cos x) = \\sin x + x\\cos x$.' },
+      { q: 'What is $\\sec t$ equal to?', opts: ['$\\frac{1}{\\cos t}$', '$\\frac{1}{\\sin t}$', '$\\frac{\\cos t}{\\sin t}$', '$\\frac{\\sin t}{\\cos t}$'], a: 0, exp: 'By definition, $\\sec t = \\frac{1}{\\cos t}$.' },
+      { q: 'Evaluate $\\int \\sec^2(4x)\\,dx$.', opts: ['$\\frac{1}{4}\\tan(4x) + C$', '$4\\tan(4x) + C$', '$\\tan(4x) + C$', '$-\\frac{1}{4}\\cot(4x) + C$'], a: 0, exp: 'Since $\\frac{d}{dx}[\\frac{1}{4}\\tan(4x)] = \\sec^2(4x)$, the integral is $\\frac{1}{4}\\tan(4x) + C$.' }
+    ]
+  },
+
+  // ==========================================================================
+  // TUTORIAL 7: TECHNIQUES OF INTEGRATION
+  // ==========================================================================
+  {
+    id: 't7',
+    short: 'Tutorial 7',
+    title: 'Techniques of Integration',
+    subtitle: 'u-Substitution, Integration by Parts, Repeated IBP, Definite Integrals & Change of Limits Rule',
+    review: [
+      {
+        heading: '1. Core Integration Formulas Review',
+        tip: 'Exam Tip: Every integration technique reduces a complex integral back to one of these 6 fundamental antiderivative formulas.',
+        formulas: [
+          '\\int x^r\\,dx = \\frac{x^{r+1}}{r+1} + C \\;(r \\neq -1), \\qquad \\int \\frac{1}{x}\\,dx = \\ln|x| + C',
+          '\\int e^x\\,dx = e^x + C, \\qquad \\int \\sec^2 x\\,dx = \\tan x + C',
+          '\\int \\cos x\\,dx = \\sin x + C, \\qquad \\int \\sin x\\,dx = -\\cos x + C'
+        ],
+        points: [
+          'Always check your antiderivative by differentiating it — if you get the original integrand back, your answer is 100% correct.'
+        ]
+      },
+      {
+        heading: '2. Integration by Substitution (u-Substitution)',
+        tip: 'Exam Tip: Look for an "inside" function u = g(x) whose derivative g′(x) (up to a constant factor) also appears in the integrand.',
+        formulas: [
+          '\\int f(g(x))\\,g\'(x)\\,dx = \\int f(u)\\,du \\quad \\text{where } u = g(x), \\; du = g\'(x)\\,dx'
+        ],
+        points: [
+          '4 Steps: (1) Choose $u = g(x)$. (2) Compute $du = g\'(x)\\,dx$ and replace $x$ terms. (3) Integrate with respect to $u$. (4) Substitute $g(x)$ back for $u$.',
+          'Example: $\\int (x^2+2x+3)^6(x+1)\\,dx$: let $u = x^2+2x+3$, $du = 2(x+1)\\,dx \\implies \\frac{1}{2}\\int u^6\\,du = \\frac{(x^2+2x+3)^7}{14} + C$.'
+        ]
+      },
+      {
+        heading: '3. Integration by Parts (IBP)',
+        tip: 'Exam Tip: Choose f(x) to be the part that becomes simpler when differentiated (e.g., ln x or xⁿ), and g(x) to be the part that is easy to integrate (e.g., e^x, sin kx, cos kx).',
+        formulas: [
+          '\\int f(x)g(x)\\,dx = f(x)G(x) - \\int f\'(x)G(x)\\,dx \\quad (G\'(x) = g(x))',
+          '\\text{Equivalent } u\\text{-}dv \\text{ form: } \\int u\\,dv = uv - \\int v\\,du'
+        ],
+        points: [
+          'For $\\int x^2 e^x\\,dx$, apply Integration by Parts TWICE to reduce $x^2 \\to 2x \\to 2$: result is $x^2 e^x - 2x e^x + 2e^x + C$.',
+          'For $\\int \\ln x\\,dx$, set $f(x) = \\ln x$ and $g(x) = 1$ (so $G(x) = x$) to obtain $x\\ln x - x + C$.'
+        ]
+      },
+      {
+        heading: '4. Definite Integrals, Change of Limits & Areas',
+        tip: 'Exam Tip: With the Change of Limits Rule, convert x-limits [a, b] to u-limits [g(a), g(b)] immediately — you never have to substitute x back!',
+        formulas: [
+          '\\text{Change of Limits Rule: } \\int_a^b f(g(x))\\,g\'(x)\\,dx = \\int_{g(a)}^{g(b)} f(u)\\,du',
+          '\\text{Total Shaded Area: } A = \\left|\\int_a^c f(x)\\,dx\\right| + \\left|\\int_c^b f(x)\\,dx\\right|'
+        ],
+        points: [
+          'For $\\int_0^1 \\frac{1}{(1+2x)^4}\\,dx$: $u = 1+2x$ maps $x=0 \\to u=1$ and $x=1 \\to u=3$, giving $\\frac{1}{2}\\int_1^3 u^{-4}\\,du = \\frac{13}{81}$.',
+          'For $\\int_1^e \\ln x\\,dx = [x\\ln x - x]_1^e = (e\\cdot 1 - e) - (1\\cdot 0 - 1) = 0 - (-1) = 1$.'
+        ]
+      }
+    ],
+    questions: [
+      { q: 'Which integration formula corresponds to $\\frac{d}{dx}(\\tan x) = \\sec^2 x$?', opts: ['$\\int \\sec^2 x\\,dx = \\tan x + C$', '$\\int \\tan x\\,dx = \\sec^2 x + C$', '$\\int \\sec x\\,dx = \\tan x + C$', '$\\int \\sec^2 x\\,dx = -\\tan x + C$'], a: 0, exp: 'Since the derivative of $\\tan x$ is $\\sec^2 x$, the antiderivative of $\\sec^2 x$ is $\\tan x + C$.' },
+      { q: 'In Integration by Substitution, $\\int f(g(x))g\'(x)\\,dx$ transforms into:', opts: ['$\\int f(u)\\,du$', '$\\int f\'(u)\\,du$', '$\\int u\\,du$', '$f(u)g(u) + C$'], a: 0, exp: 'Setting $u = g(x)$ and $du = g\'(x)\\,dx$ yields $\\int f(u)\\,du$.' },
+      { q: 'Evaluate $\\int (x^2 + 2x + 3)^6 (x + 1)\\,dx$ using substitution.', opts: ['$\\frac{(x^2 + 2x + 3)^7}{14} + C$', '$\\frac{(x^2 + 2x + 3)^7}{7} + C$', '$\\frac{(x^2 + 2x + 3)^7}{2} + C$', '$\\frac{(x^2 + 2x + 3)^5}{10} + C$'], a: 0, exp: 'Let $u = x^2 + 2x + 3 \\implies du = 2(x+1)\\,dx \\implies \\frac{1}{2}\\int u^6\\,du = \\frac{u^7}{14} + C = \\frac{(x^2+2x+3)^7}{14} + C$.' },
+      { q: 'Evaluate $\\int x^{-2}\\left(\\frac{1}{x} + 2\\right)^5\\,dx$.', opts: ['$-\\frac{(\\frac{1}{x} + 2)^6}{6} + C$', '$\\frac{(\\frac{1}{x} + 2)^6}{6} + C$', '$-\\frac{(\\frac{1}{x} + 2)^5}{5} + C$', '$\\frac{(\\frac{1}{x} + 2)^6}{3} + C$'], a: 0, exp: 'Let $u = \\frac{1}{x} + 2 \\implies du = -x^{-2}\\,dx$. Then $-\\int u^5\\,du = -\\frac{u^6}{6} + C = -\\frac{(1/x + 2)^6}{6} + C$.' },
+      { q: 'Evaluate $\\int (\\sin 2x) e^{\\cos 2x}\\,dx$.', opts: ['$-\\frac{1}{2}e^{\\cos 2x} + C$', '$\\frac{1}{2}e^{\\cos 2x} + C$', '$-2e^{\\cos 2x} + C$', '$e^{\\cos 2x} + C$'], a: 0, exp: 'Let $u = \\cos 2x \\implies du = -2\\sin 2x\\,dx \\implies -\\frac{1}{2}du = \\sin 2x\\,dx$. Thus $-\\frac{1}{2}\\int e^u\\,du = -\\frac{1}{2}e^{\\cos 2x} + C$.' },
+      { q: 'Which formula correctly states Integration by Parts (with $G\'(x) = g(x)$)?', opts: ['$\\int f(x)g(x)\\,dx = f(x)G(x) - \\int f\'(x)G(x)\\,dx$', '$\\int f(x)g(x)\\,dx = f(x)G(x) + \\int f\'(x)G(x)\\,dx$', '$\\int f(x)g(x)\\,dx = f\'(x)G(x) - \\int f(x)G(x)\\,dx$', '$\\int f(x)g(x)\\,dx = f(x)g(x) - \\int f\'(x)g\'(x)\\,dx$'], a: 0, exp: 'Integration by Parts: $\\int f(x)g(x)\\,dx = f(x)G(x) - \\int f\'(x)G(x)\\,dx$.' },
+      { q: 'Evaluate $\\int x(2x - 3)^3\\,dx$ using Integration by Parts.', opts: ['$\\frac{1}{8}x(2x - 3)^4 - \\frac{1}{80}(2x - 3)^5 + C$', '$\\frac{1}{4}x(2x - 3)^4 - \\frac{1}{20}(2x - 3)^5 + C$', '$\\frac{1}{8}x(2x - 3)^4 + \\frac{1}{80}(2x - 3)^5 + C$', '$\\frac{1}{2}x(2x - 3)^4 - \\frac{1}{10}(2x - 3)^5 + C$'], a: 0, exp: 'Set $f(x) = x, g(x) = (2x-3)^3 \\implies G(x) = \\frac{1}{8}(2x-3)^4$. Then $\\frac{1}{8}x(2x-3)^4 - \\frac{1}{8}\\int (2x-3)^4\\,dx = \\frac{1}{8}x(2x-3)^4 - \\frac{1}{80}(2x-3)^5 + C$.' },
+      { q: 'Evaluate $\\int x^2 e^x\\,dx$.', opts: ['$x^2 e^x - 2xe^x + 2e^x + C$', '$x^2 e^x + 2xe^x + 2e^x + C$', '$x^2 e^x - 2xe^x + C$', '$2xe^x - 2e^x + C$'], a: 0, exp: 'Apply IBP twice: $x^2 e^x - \\int 2xe^x\\,dx = x^2 e^x - (2xe^x - 2e^x) + C = x^2 e^x - 2xe^x + 2e^x + C$.' },
+      { q: 'Evaluate $\\int x \\sin(8x)\\,dx$.', opts: ['$-\\frac{1}{8}x\\cos(8x) + \\frac{1}{64}\\sin(8x) + C$', '$\\frac{1}{8}x\\cos(8x) - \\frac{1}{64}\\sin(8x) + C$', '$-\\frac{1}{8}x\\cos(8x) - \\frac{1}{64}\\sin(8x) + C$', '$-x\\cos(8x) + \\sin(8x) + C$'], a: 0, exp: 'Set $f(x) = x, g(x) = \\sin 8x \\implies G(x) = -\\frac{1}{8}\\cos 8x$. Result: $-\\frac{1}{8}x\\cos 8x + \\frac{1}{8}\\int \\cos 8x\\,dx = -\\frac{1}{8}x\\cos 8x + \\frac{1}{64}\\sin 8x + C$.' },
+      { q: 'Evaluate the definite integral $\\int_0^1 \\frac{1}{(1 + 2x)^4}\\,dx$.', opts: ['$\\frac{13}{81}$', '$\\frac{26}{81}$', '$\\frac{1}{6}$', '$\\frac{13}{27}$'], a: 0, exp: 'Let $u = 1 + 2x$ ($u: 1 \\to 3$). $\\frac{1}{2}\\int_1^3 u^{-4}\\,du = [-\\frac{1}{6u^3}]_1^3 = -\\frac{1}{162} + \\frac{1}{6} = \\frac{26}{162} = \\frac{13}{81}$.' },
+      { q: 'Using the Change of Limits Rule on $\\int_0^1 \\frac{1}{(1 + 2x)^4}\\,dx$ with $u = 1 + 2x$, what are the new limits of integration?', opts: ['$u = 1$ to $u = 3$', '$u = 0$ to $u = 1$', '$u = 1$ to $u = 2$', '$u = 2$ to $u = 4$'], a: 0, exp: 'When $x = 0, u = 1 + 2(0) = 1$. When $x = 1, u = 1 + 2(1) = 3$.' },
+      { q: 'What are the $x$-intercepts of $y = -x\\sqrt{9 - x^2}$?', opts: ['$x = -3, 0, 3$', '$x = 0, 9$', '$x = -9, 0, 9$', '$x = 0, 3$'], a: 0, exp: 'Setting $-x\\sqrt{9 - x^2} = 0$ gives $x = 0$ or $9 - x^2 = 0 \\implies x = \\pm 3$.' },
+      { q: 'Find an antiderivative of $y = -x\\sqrt{9 - x^2}$.', opts: ['$\\frac{1}{3}(9 - x^2)^{3/2} + C$', '$-\\frac{1}{3}(9 - x^2)^{3/2} + C$', '$\\frac{2}{3}(9 - x^2)^{3/2} + C$', '$\\frac{1}{2}(9 - x^2)^{3/2} + C$'], a: 0, exp: 'Let $u = 9 - x^2 \\implies du = -2x\\,dx \\implies -x\\,dx = \\frac{1}{2}du$. Then $\\frac{1}{2}\\int u^{1/2}\\,du = \\frac{1}{3}u^{3/2} + C$.' },
+      { q: 'Find the total area of the shaded region bounded by $y = -x\\sqrt{9 - x^2}$ and the $x$-axis on $[-3, 3]$.', opts: ['$18$', '$9$', '$0$', '$27$'], a: 0, exp: 'Area on $[-3, 0]$ is $|9 - 0| = 9$, and area on $[0, 3]$ is $|0 - 9| = 9$. Total area $= 9 + 9 = 18$.' },
+      { q: 'Evaluate the indefinite integral $\\int \\ln x\\,dx$.', opts: ['$x\\ln x - x + C$', '$x\\ln x + x + C$', '$\\frac{1}{x} + C$', '$\\frac{(\\ln x)^2}{2} + C$'], a: 0, exp: 'Using IBP with $f(x) = \\ln x, g(x) = 1$: $x\\ln x - \\int x \\cdot \\frac{1}{x}\\,dx = x\\ln x - x + C$.' },
+      { q: 'Evaluate the definite integral $\\int_1^e \\ln x\\,dx$.', opts: ['$1$', '$0$', '$e$', '$e - 1$'], a: 0, exp: '$[x\\ln x - x]_1^e = (e\\ln e - e) - (1\\ln 1 - 1) = (e - e) - (0 - 1) = 0 - (-1) = 1$.' },
+      { q: 'Evaluate $\\int 2x(x^2 + 5)^4\\,dx$.', opts: ['$\\frac{(x^2 + 5)^5}{5} + C$', '$\\frac{(x^2 + 5)^5}{10} + C$', '$5(x^2 + 5)^5 + C$', '$\\frac{x^2(x^2 + 5)^5}{5} + C$'], a: 0, exp: 'Let $u = x^2 + 5, du = 2x\\,dx$. $\\int u^4\\,du = \\frac{u^5}{5} + C = \\frac{(x^2+5)^5}{5} + C$.' },
+      { q: 'Evaluate $\\int \\frac{2x}{x^2 + 1}\\,dx$.', opts: ['$\\ln(x^2 + 1) + C$', '$\\frac{1}{2}\\ln(x^2 + 1) + C$', '$2\\ln(x^2 + 1) + C$', '$-\\frac{2}{(x^2 + 1)^2} + C$'], a: 0, exp: 'Let $u = x^2 + 1, du = 2x\\,dx$. $\\int \\frac{1}{u}\\,du = \\ln|u| + C = \\ln(x^2 + 1) + C$.' },
+      { q: 'Evaluate $\\int \\frac{\\ln x}{x}\\,dx$.', opts: ['$\\frac{(\\ln x)^2}{2} + C$', '$\\ln(\\ln x) + C$', '$(\\ln x)^2 + C$', '$\\frac{1}{2x^2} + C$'], a: 0, exp: 'Let $u = \\ln x, du = \\frac{1}{x}\\,dx$. $\\int u\\,du = \\frac{u^2}{2} + C = \\frac{(\\ln x)^2}{2} + C$.' },
+      { q: 'Evaluate $\\int x e^{x^2}\\,dx$.', opts: ['$\\frac{1}{2}e^{x^2} + C$', '$2e^{x^2} + C$', '$e^{x^2} + C$', '$x e^{x^2} + C$'], a: 0, exp: 'Let $u = x^2, du = 2x\\,dx \\implies x\\,dx = \\frac{1}{2}du$. Result: $\\frac{1}{2}e^{x^2} + C$.' },
+      { q: 'Evaluate $\\int x e^x\\,dx$ using Integration by Parts.', opts: ['$xe^x - e^x + C$', '$xe^x + e^x + C$', '$\\frac{x^2}{2}e^x + C$', '$e^x - xe^x + C$'], a: 0, exp: 'Set $f(x) = x, g(x) = e^x$. Then $xe^x - \\int e^x\\,dx = xe^x - e^x + C$.' },
+      { q: 'Evaluate $\\int x \\cos x\\,dx$ using Integration by Parts.', opts: ['$x\\sin x + \\cos x + C$', '$x\\sin x - \\cos x + C$', '$-x\\sin x + \\cos x + C$', '$x\\cos x - \\sin x + C$'], a: 0, exp: 'Set $f(x) = x, g(x) = \\cos x \\implies G(x) = \\sin x$. Then $x\\sin x - \\int \\sin x\\,dx = x\\sin x + \\cos x + C$.' },
+      { q: 'Evaluate $\\int \\sqrt{3x + 1}\\,dx$.', opts: ['$\\frac{2}{9}(3x + 1)^{3/2} + C$', '$\\frac{2}{3}(3x + 1)^{3/2} + C$', '$\\frac{1}{2}(3x + 1)^{3/2} + C$', '$2(3x + 1)^{3/2} + C$'], a: 0, exp: 'Let $u = 3x + 1, du = 3\\,dx$. $\\frac{1}{3}\\int u^{1/2}\\,du = \\frac{1}{3} \\cdot \\frac{2}{3}u^{3/2} + C = \\frac{2}{9}(3x + 1)^{3/2} + C$.' },
+      { q: 'Evaluate $\\int \\frac{e^x}{e^x + 1}\\,dx$.', opts: ['$\\ln(e^x + 1) + C$', '$e^x \\ln(e^x + 1) + C$', '$\\frac{1}{e^x + 1} + C$', '$\\ln(e^x) + C$'], a: 0, exp: 'Let $u = e^x + 1, du = e^x\\,dx$. $\\int \\frac{1}{u}\\,du = \\ln(e^x + 1) + C$.' },
+      { q: 'Evaluate $\\int \\sin^3 x \\cos x\\,dx$.', opts: ['$\\frac{1}{4}\\sin^4 x + C$', '$-\\frac{1}{4}\\sin^4 x + C$', '$\\frac{1}{4}\\cos^4 x + C$', '$3\\sin^2 x \\cos x + C$'], a: 0, exp: 'Let $u = \\sin x, du = \\cos x\\,dx$. $\\int u^3\\,du = \\frac{u^4}{4} + C = \\frac{1}{4}\\sin^4 x + C$.' },
+      { q: 'Evaluate $\\int_0^2 x\\sqrt{x^2 + 5}\\,dx$ using the Change of Limits Rule.', opts: ['$\\frac{27 - 5\\sqrt{5}}{3}$', '$9 - 5\\sqrt{5}$', '$\\frac{27 + 5\\sqrt{5}}{3}$', '$\\frac{16}{3}$'], a: 0, exp: 'Let $u = x^2 + 5$ ($u: 5 \\to 9$), $x\\,dx = \\frac{1}{2}du$. $\\frac{1}{2} \\cdot \\frac{2}{3}[u^{3/2}]_5^9 = \\frac{1}{3}(9^{3/2} - 5^{3/2}) = \\frac{27 - 5\\sqrt{5}}{3}$.' },
+      { q: 'Evaluate $\\int x \\ln x\\,dx$ using Integration by Parts.', opts: ['$\\frac{x^2}{2}\\ln x - \\frac{x^2}{4} + C$', '$\\frac{x^2}{2}\\ln x + \\frac{x^2}{4} + C$', '$x^2\\ln x - \\frac{x^2}{2} + C$', '$\\frac{x^2}{2}\\ln x - \\frac{x^2}{2} + C$'], a: 0, exp: 'Set $f(x) = \\ln x, g(x) = x \\implies G(x) = \\frac{x^2}{2}$. Then $\\frac{x^2}{2}\\ln x - \\int \\frac{x}{2}\\,dx = \\frac{x^2}{2}\\ln x - \\frac{x^2}{4} + C$.' },
+      { q: 'Evaluate $\\int_0^{\\pi/4} \\sec^2 x\\,dx$.', opts: ['$1$', '$0$', '$\\frac{\\sqrt{2}}{2}$', '$2$'], a: 0, exp: '$[\\tan x]_0^{\\pi/4} = \\tan(\\frac{\\pi}{4}) - \\tan(0) = 1 - 0 = 1$.' },
+      { q: 'Evaluate $\\int \\frac{1}{5x - 2}\\,dx$.', opts: ['$\\frac{1}{5}\\ln|5x - 2| + C$', '$5\\ln|5x - 2| + C$', '$\\ln|5x - 2| + C$', '$-\\frac{5}{(5x - 2)^2} + C$'], a: 0, exp: 'Let $u = 5x - 2, du = 5\\,dx$. $\\frac{1}{5}\\int \\frac{1}{u}\\,du = \\frac{1}{5}\\ln|5x - 2| + C$.' },
+      { q: 'Evaluate $\\int_0^1 x e^x\\,dx$.', opts: ['$1$', '$e$', '$e - 1$', '$0$'], a: 0, exp: '$[xe^x - e^x]_0^1 = (1\\cdot e - e) - (0 - e^0) = 0 - (-1) = 1$.' }
+    ]
+  }
+];
+
+// ============================================================================
+// APPLICATION STATE & PERSISTENCE
+// ============================================================================
+const STORAGE_KEY = 'basem_mst129_progress_v1';
+let state = {
+  chapterId: 't1',
+  mode: 'review',       // 'review' | 'quiz'
+  quizView: 'single',   // 'single' | 'list'
+  quizFilter: 'all',    // 'all' | 'wrong' | 'unanswered'
+  currentQIdx: 0,
+  answers: {}           // { "t1_0": selectedOptionIndex, ... }
+};
+let pendingResetType = null;
+
+function loadProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && typeof parsed === 'object') {
+        state.answers = parsed;
+      }
+    }
+  } catch (e) {
+    console.warn('Could not load progress:', e);
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.answers));
+  } catch (e) {
+    console.warn('Could not save progress:', e);
+  }
+}
+
+function getChapter() {
+  return COURSE_DATA.find(c => c.id === state.chapterId) || COURSE_DATA[0];
+}
+
+// ============================================================================
+// KATEX AUTO-RENDER HELPER
+// ============================================================================
+function renderMath(el) {
+  if (typeof renderMathInElement === 'function' && el) {
+    renderMathInElement(el, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false },
+        { left: '\\[', right: '\\]', display: true }
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+// ============================================================================
+// RENDERING: SIDEBAR, HEADER STATS & DASHBOARD
+// ============================================================================
+function updateGlobalStats() {
+  let totalAnswered = 0;
+  let totalCorrect = 0;
+  const dashGrid = document.getElementById('dashboard-chapters-grid');
+  dashGrid.innerHTML = '';
+
+  COURSE_DATA.forEach(ch => {
+    let chAnswered = 0;
+    let chCorrect = 0;
+    ch.questions.forEach((q, idx) => {
+      const ans = state.answers[`${ch.id}_${idx}`];
+      if (ans !== undefined) {
+        chAnswered++;
+        totalAnswered++;
+        if (ans === q.a) {
+          chCorrect++;
+          totalCorrect++;
+        }
+      }
+    });
+    const pct = Math.round((chCorrect / ch.questions.length) * 100);
+    dashGrid.innerHTML += `
+      <div onclick="selectChapter('${ch.id}'); toggleDashboard();" class="p-3.5 rounded-xl bg-obsidian/90 border border-gold-500/20 hover:border-gold-400/50 cursor-pointer transition">
+        <div class="flex items-center justify-between text-xs mb-1">
+          <span class="font-semibold text-gold-300">${ch.short}</span>
+          <span class="text-zinc-400">${chCorrect}/${ch.questions.length}</span>
+        </div>
+        <div class="text-xs text-zinc-200 font-medium truncate mb-2">${ch.title}</div>
+        <div class="w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-gold-600 to-gold-400 rounded-full transition-all duration-500" style="width:${pct}%"></div>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById('header-answered').textContent = totalAnswered;
+  const acc = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+  document.getElementById('header-accuracy').textContent = `${acc}%`;
+}
+
+function renderSidebar() {
+  const nav = document.getElementById('chapter-sidebar');
+  nav.innerHTML = COURSE_DATA.map(ch => {
+    const active = ch.id === state.chapterId;
+    let correct = 0;
+    ch.questions.forEach((q, i) => {
+      if (state.answers[`${ch.id}_${i}`] === q.a) correct++;
+    });
+    return `
+      <button onclick="selectChapter('${ch.id}')" class="w-full text-left px-3.5 py-3 rounded-xl transition-all flex items-center justify-between gap-2 ${
+        active
+          ? 'bg-gradient-to-r from-gold-500/20 to-gold-500/5 border border-gold-500/50 text-white shadow-md shadow-gold-500/10'
+          : 'bg-obsidian/50 hover:bg-charcoal/80 border border-transparent text-zinc-400 hover:text-zinc-200'
+      }">
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold uppercase tracking-wider ${active ? 'text-gold-400' : 'text-zinc-500'}">${ch.short}</div>
+          <div class="text-xs font-semibold truncate">${ch.title}</div>
+        </div>
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded-md ${
+          correct === 30 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-zinc-800/80 text-zinc-400'
+        }">${correct}/30</span>
+      </button>
+    `;
+  }).join('');
+}
+
+// ============================================================================
+// RENDERING: CHAPTER HERO & REVIEW MODE
+// ============================================================================
+function renderChapterHeader() {
+  const ch = getChapter();
+  document.getElementById('chapter-badge').textContent = `${ch.short} • 30 Questions`;
+  document.getElementById('chapter-title').textContent = ch.title;
+  document.getElementById('chapter-subtitle').textContent = ch.subtitle;
+
+  const tabReview = document.getElementById('tab-review');
+  const tabQuiz = document.getElementById('tab-quiz');
+  if (state.mode === 'review') {
+    tabReview.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian shadow';
+    tabQuiz.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-zinc-400 hover:text-white';
+  } else {
+    tabQuiz.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian shadow';
+    tabReview.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-zinc-400 hover:text-white';
+  }
+}
+
+function renderReview() {
+  const ch = getChapter();
+  const container = document.getElementById('review-container');
+  container.innerHTML = ch.review.map(sec => `
+    <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col gap-1.5 border-b border-gold-500/20 pb-3">
+        <h3 class="font-luxury text-lg sm:text-xl font-bold gold-text">${sec.heading}</h3>
+        <p class="text-xs sm:text-sm text-gold-300/90 bg-gold-500/5 border border-gold-500/20 rounded-xl px-3.5 py-2 leading-relaxed">${sec.tip}</p>
+      </div>
+      <div class="grid grid-cols-1 gap-2.5">
+        ${sec.formulas.map(f => `
+          <div class="formula-card rounded-xl px-4 py-3 text-center overflow-x-auto">
+            $$${f}$$
+          </div>
+        `).join('')}
+      </div>
+      <ul class="space-y-2 pt-1">
+        ${sec.points.map(p => `
+          <li class="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400 mt-2 shrink-0"></span>
+            <span>${p}</span>
+          </li>
+        `).join('')}
+      </ul>
+    </div>
+  `).join('') + `
+    <div class="flex justify-end">
+      <button onclick="switchMode('quiz')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-obsidian font-bold text-sm shadow-lg shadow-gold-500/20 hover:brightness-110 transition">
+        Start ${ch.short} 30-Question Quiz →
+      </button>
+    </div>
+  `;
+  renderMath(container);
+}
+
+// ============================================================================
+// RENDERING: INTERACTIVE QUIZ MODE
+// ============================================================================
+function getFilteredIndices() {
+  const ch = getChapter();
+  return ch.questions.map((q, idx) => idx).filter(idx => {
+    const ans = state.answers[`${ch.id}_${idx}`];
+    if (state.quizFilter === 'wrong') return ans !== undefined && ans !== ch.questions[idx].a;
+    if (state.quizFilter === 'unanswered') return ans === undefined;
+    return true;
+  });
+}
+
+function renderQuiz() {
+  const ch = getChapter();
+
+  // Update controls active state
+  const activeBtn = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-gold-500/20 text-gold-300 border border-gold-500/40';
+  const idleBtn = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-obsidian text-zinc-400 hover:text-white border border-zinc-800';
+  document.getElementById('btn-mode-single').className = state.quizView === 'single' ? activeBtn : idleBtn;
+  document.getElementById('btn-mode-list').className = state.quizView === 'list' ? activeBtn : idleBtn;
+
+  ['all', 'wrong', 'unanswered'].forEach(f => {
+    const el = document.getElementById(`filter-${f}`);
+    el.className = state.quizFilter === f ? activeBtn : idleBtn;
+  });
+
+  // Score badge
+  let correct = 0;
+  ch.questions.forEach((q, i) => {
+    if (state.answers[`${ch.id}_${i}`] === q.a) correct++;
+  });
+  document.getElementById('chapter-score-badge').textContent = `Score: ${correct} / ${ch.questions.length}`;
+
+  // 1-30 Navigator Grid
+  const navGrid = document.getElementById('question-nav-grid');
+  navGrid.innerHTML = ch.questions.map((q, idx) => {
+    const ans = state.answers[`${ch.id}_${idx}`];
+    let cls = 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:border-gold-500/40';
+    if (ans !== undefined) {
+      cls = ans === q.a
+        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
+        : 'bg-rose-500/20 text-rose-300 border-rose-500/50';
+    }
+    if (state.quizView === 'single' && state.currentQIdx === idx) {
+      cls += ' ring-2 ring-gold-400';
+    }
+    return `<button onclick="jumpToQuestion(${idx})" class="h-8 rounded-lg border text-xs font-semibold transition ${cls}">${idx + 1}</button>`;
+  }).join('');
+
+  // Render Questions
+  const area = document.getElementById('questions-render-area');
+  const filtered = getFilteredIndices();
+
+  if (filtered.length === 0) {
+    area.innerHTML = `
+      <div class="glass-card rounded-2xl p-8 text-center">
+        <p class="text-sm text-zinc-300">No questions match this filter.</p>
+        <button onclick="setQuizFilter('all')" class="mt-3 px-4 py-2 rounded-xl bg-gold-500/20 text-gold-300 border border-gold-500/40 text-xs font-semibold">Show All 30 Questions</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (state.quizView === 'single') {
+    if (!filtered.includes(state.currentQIdx)) state.currentQIdx = filtered[0];
+    const pos = filtered.indexOf(state.currentQIdx);
+    const prevIdx = pos > 0 ? filtered[pos - 1] : null;
+    const nextIdx = pos < filtered.length - 1 ? filtered[pos + 1] : null;
+
+    area.innerHTML = renderQuestionCard(ch, state.currentQIdx) + `
+      <div class="flex items-center justify-between pt-2">
+        <button ${prevIdx === null ? 'disabled' : ''} onclick="jumpToQuestion(${prevIdx})" class="px-4 py-2.5 rounded-xl bg-charcoal border border-gold-500/25 text-xs font-semibold text-zinc-200 disabled:opacity-40 hover:border-gold-400 transition">
+          ← Previous
+        </button>
+        <span class="text-xs text-zinc-400">Question ${state.currentQIdx + 1} of 30</span>
+        <button ${nextIdx === null ? 'disabled' : ''} onclick="jumpToQuestion(${nextIdx})" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian text-xs font-bold disabled:opacity-40 hover:brightness-110 transition">
+          Next →
+        </button>
+      </div>
+    `;
+  } else {
+    area.innerHTML = filtered.map(idx => renderQuestionCard(ch, idx)).join('');
+  }
+
+  renderMath(area);
+}
+
+function renderQuestionCard(ch, idx) {
+  const q = ch.questions[idx];
+  const key = `${ch.id}_${idx}`;
+  const selected = state.answers[key];
+  const answered = selected !== undefined;
+  const labels = ['A', 'B', 'C', 'D'];
+
+  return `
+    <div id="q-card-${idx}" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <span class="px-2.5 py-1 rounded-lg bg-gold-500/15 text-gold-300 border border-gold-500/30 text-xs font-bold shrink-0">Q${idx + 1}</span>
+          <h4 class="text-sm sm:text-base font-medium text-zinc-100 leading-relaxed">${q.q}</h4>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        ${q.opts.map((opt, oIdx) => {
+          let style = 'bg-obsidian/80 border-zinc-800 hover:border-gold-500/50 text-zinc-200';
+          if (answered) {
+            if (oIdx === q.a) {
+              style = 'bg-emerald-500/15 border-emerald-500/70 text-emerald-200';
+            } else if (oIdx === selected && selected !== q.a) {
+              style = 'bg-rose-500/15 border-rose-500/70 text-rose-200';
+            } else {
+              style = 'bg-obsidian/40 border-zinc-800/60 text-zinc-500';
+            }
+          }
+          return `
+            <button onclick="selectAnswer('${ch.id}', ${idx}, ${oIdx})" class="text-left p-3.5 rounded-xl border transition-all flex items-center gap-3 ${style}">
+              <span class="w-6 h-6 rounded-md bg-charcoal border border-zinc-700 flex items-center justify-center text-xs font-bold shrink-0">${labels[oIdx]}</span>
+              <span class="text-xs sm:text-sm leading-snug">${opt}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+
+      ${answered ? `
+        <div class="p-4 rounded-xl border ${selected === q.a ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-rose-500/10 border-rose-500/30'}">
+          <div class="text-xs font-bold uppercase tracking-wider mb-1 ${selected === q.a ? 'text-emerald-400' : 'text-rose-400'}">
+            ${selected === q.a ? '✓ Correct Answer' : `✗ Incorrect — Correct Option: ${labels[q.a]}`}
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${q.exp}</p>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+// ============================================================================
+// INTERACTION HANDLERS
+// ============================================================================
+function selectChapter(id) {
+  state.chapterId = id;
+  state.currentQIdx = 0;
+  state.quizFilter = 'all';
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function switchMode(mode) {
+  state.mode = mode;
+  document.getElementById('review-container').classList.toggle('hidden', mode !== 'review');
+  document.getElementById('quiz-container').classList.toggle('hidden', mode !== 'quiz');
+  renderChapterHeader();
+  if (mode === 'review') renderReview();
+  else renderQuiz();
+}
+
+function setQuizView(view) {
+  state.quizView = view;
+  renderQuiz();
+}
+
+function setQuizFilter(filter) {
+  state.quizFilter = filter;
+  renderQuiz();
+}
+
+function jumpToQuestion(idx) {
+  if (idx === null || idx === undefined) return;
+  state.currentQIdx = idx;
+  if (state.quizView === 'single') {
+    renderQuiz();
+  } else {
+    const el = document.getElementById(`q-card-${idx}`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+function selectAnswer(chId, qIdx, optIdx) {
+  state.answers[`${chId}_${qIdx}`] = optIdx;
+  saveProgress();
+  updateGlobalStats();
+  renderSidebar();
+  renderQuiz();
+}
+
+function toggleDashboard() {
+  document.getElementById('dashboard-panel').classList.toggle('hidden');
+}
+
+function openResetModal(type) {
+  pendingResetType = type;
+  const msg = type === 'all'
+    ? 'Are you sure you want to reset ALL 240 questions across all 8 tutorials?'
+    : `Are you sure you want to reset all 30 answers for ${getChapter().short}: ${getChapter().title}?`;
+  document.getElementById('reset-modal-msg').textContent = msg;
+  document.getElementById('reset-modal').classList.remove('hidden');
+}
+
+function closeResetModal() {
+  pendingResetType = null;
+  document.getElementById('reset-modal').classList.add('hidden');
+}
+
+function confirmResetAction() {
+  if (pendingResetType === 'all') {
+    state.answers = {};
+  } else if (pendingResetType === 'chapter') {
+    const prefix = `${state.chapterId}_`;
+    Object.keys(state.answers).forEach(k => {
+      if (k.startsWith(prefix)) delete state.answers[k];
+    });
+  }
+  saveProgress();
+  closeResetModal();
+  renderAll();
+}
+
+function renderAll() {
+  updateGlobalStats();
+  renderSidebar();
+  renderChapterHeader();
+  document.getElementById('review-container').classList.toggle('hidden', state.mode !== 'review');
+  document.getElementById('quiz-container').classList.toggle('hidden', state.mode !== 'quiz');
+  if (state.mode === 'review') renderReview();
+  else renderQuiz();
+}
+
+// ============================================================================
+// INIT ON WINDOW LOAD
+// ============================================================================
+window.addEventListener('load', () => {
+  loadProgress();
+  renderAll();
+});
+</script>
+</body>
+</html>
